@@ -1,0 +1,811 @@
+{
+  "dataset": "FIX-DA",
+  "note": "Synthetic, Adzuna-shaped records for offline demos and tests.",
+  "postings": [
+    {
+      "id": "FIX-DA-001",
+      "title": "Data Analyst",
+      "company": "Sundara Analytics",
+      "location": "Bengaluru, Karnataka",
+      "skills": [
+        "SQL",
+        "Python",
+        "Excel",
+        "Tableau",
+        "Communication"
+      ],
+      "days_ago": 3,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 900000,
+        "max": 1400000,
+        "currency": "INR",
+        "period": "year"
+      }
+    },
+    {
+      "id": "FIX-DA-002",
+      "title": "Data Analyst",
+      "company": "Nimbus Retail",
+      "location": "Bengaluru, Karnataka",
+      "skills": [
+        "SQL",
+        "PowerBI",
+        "Excel",
+        "Statistics"
+      ],
+      "days_ago": 5,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 800000,
+        "max": 1200000,
+        "currency": "INR",
+        "period": "year"
+      }
+    },
+    {
+      "id": "FIX-DA-003",
+      "title": "Senior Data Analyst",
+      "company": "Fintrail",
+      "location": "Bengaluru, Karnataka",
+      "skills": [
+        "SQL",
+        "Python",
+        "Tableau",
+        "Stakeholder management",
+        "Communication"
+      ],
+      "days_ago": 8,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 1600000,
+        "max": 2200000,
+        "currency": "INR",
+        "period": "year"
+      }
+    },
+    {
+      "id": "FIX-DA-004",
+      "title": "Business Analyst",
+      "company": "Fintrail",
+      "location": "Bengaluru, Karnataka",
+      "skills": [
+        "SQL",
+        "Excel",
+        "PowerBI",
+        "Communication"
+      ],
+      "days_ago": 12,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 900000,
+        "max": 1300000,
+        "currency": "INR",
+        "period": "year"
+      }
+    },
+    {
+      "id": "FIX-DA-005",
+      "title": "BI Analyst",
+      "company": "Bluewave Logistics",
+      "location": "Bengaluru, Karnataka",
+      "skills": [
+        "PowerBI",
+        "SQL",
+        "Excel",
+        "ETL"
+      ],
+      "days_ago": 2,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 1000000,
+        "max": 1500000,
+        "currency": "INR",
+        "period": "year"
+      }
+    },
+    {
+      "id": "FIX-DA-006",
+      "title": "Data Analyst",
+      "company": "Bharat Health Labs",
+      "location": "Bengaluru, Karnataka",
+      "skills": [
+        "SQL",
+        "Python",
+        "Statistics",
+        "Communication"
+      ],
+      "days_ago": 7,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar."
+    },
+    {
+      "id": "FIX-DA-007",
+      "title": "Analytics Analyst",
+      "company": "Vega Cloud",
+      "location": "Remote (India)",
+      "skills": [
+        "SQL",
+        "Python",
+        "dbt",
+        "Snowflake",
+        "AWS"
+      ],
+      "days_ago": 4,
+      "remote": true,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 1200000,
+        "max": 1800000,
+        "currency": "INR",
+        "period": "year"
+      }
+    },
+    {
+      "id": "FIX-DA-008",
+      "title": "Data Analyst",
+      "company": "Kite Financial",
+      "location": "Bengaluru, Karnataka",
+      "skills": [
+        "Excel",
+        "SQL",
+        "Power BI"
+      ],
+      "days_ago": 10,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 850000,
+        "max": 1150000,
+        "currency": "INR",
+        "period": "year"
+      }
+    },
+    {
+      "id": "FIX-DA-009",
+      "title": "Data Analyst",
+      "company": "Meridian Consulting",
+      "location": "Bengaluru, Karnataka",
+      "skills": [
+        "SQL",
+        "Excel",
+        "Communication"
+      ],
+      "days_ago": 15,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 700000,
+        "max": 1000000,
+        "currency": "INR",
+        "period": "year"
+      }
+    },
+    {
+      "id": "FIX-DA-010",
+      "title": "Data Analyst (Remote)",
+      "company": "Aster Foods",
+      "location": "Remote (India)",
+      "skills": [
+        "SQL",
+        "Python",
+        "Tableau",
+        "Looker"
+      ],
+      "days_ago": 6,
+      "remote": true,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 1100000,
+        "max": 1400000,
+        "currency": "INR",
+        "period": "year"
+      }
+    },
+    {
+      "id": "FIX-DA-011",
+      "title": "Business Analyst",
+      "company": "Lumen Mobility",
+      "location": "Bengaluru, Karnataka",
+      "skills": [
+        "SQL",
+        "Excel",
+        "Stakeholder management"
+      ],
+      "days_ago": 9,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 950000,
+        "max": 1350000,
+        "currency": "INR",
+        "period": "year"
+      }
+    },
+    {
+      "id": "FIX-DA-012",
+      "title": "Data Analyst",
+      "company": "Peakform Sports",
+      "location": "Bengaluru, Karnataka",
+      "skills": [
+        "Excel",
+        "SQL",
+        "Power BI"
+      ],
+      "days_ago": 11,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar."
+    },
+    {
+      "id": "FIX-DA-013",
+      "title": "Senior Data Analyst",
+      "company": "Riverstone Media",
+      "location": "Bengaluru, Karnataka",
+      "skills": [
+        "Python",
+        "SQL",
+        "Statistics",
+        "A/B testing"
+      ],
+      "days_ago": 13,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 1500000,
+        "max": 2100000,
+        "currency": "INR",
+        "period": "year"
+      }
+    },
+    {
+      "id": "FIX-DA-014",
+      "title": "Data Analyst",
+      "company": "Orbit Payments",
+      "location": "Bengaluru, Karnataka",
+      "skills": [
+        "SQL",
+        "Python",
+        "Tableau",
+        "ETL"
+      ],
+      "days_ago": 1,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 1000000,
+        "max": 1400000,
+        "currency": "INR",
+        "period": "year"
+      }
+    },
+    {
+      "id": "FIX-DA-015",
+      "title": "BI Analyst",
+      "company": "Greenline Energy",
+      "location": "Bengaluru, Karnataka",
+      "skills": [
+        "PowerBI",
+        "SQL",
+        "Data warehousing",
+        "Excel"
+      ],
+      "days_ago": 18,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 1050000,
+        "max": 1450000,
+        "currency": "INR",
+        "period": "year"
+      }
+    },
+    {
+      "id": "FIX-DA-016",
+      "title": "Data Analyst",
+      "company": "Copperleaf Insurance",
+      "location": "Bengaluru, Karnataka",
+      "skills": [
+        "SQL",
+        "Excel",
+        "Communication"
+      ],
+      "days_ago": 20,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 880000,
+        "max": 1180000,
+        "currency": "INR",
+        "period": "year"
+      }
+    },
+    {
+      "id": "FIX-DA-017",
+      "title": "Data Analyst",
+      "company": "Northstar EdTech",
+      "location": "Bengaluru, Karnataka",
+      "skills": [
+        "SQL",
+        "Tableau",
+        "Python"
+      ],
+      "days_ago": 16,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 760000,
+        "max": 1080000,
+        "currency": "INR",
+        "period": "year"
+      }
+    },
+    {
+      "id": "FIX-DA-018",
+      "title": "Data Analyst",
+      "company": "Saffron Travel",
+      "location": "Bengaluru, Karnataka",
+      "skills": [
+        "Excel",
+        "SQL",
+        "PowerBI"
+      ],
+      "days_ago": 21,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 820000,
+        "max": 1120000,
+        "currency": "INR",
+        "period": "year"
+      }
+    },
+    {
+      "id": "FIX-DA-019",
+      "title": "Product Analyst",
+      "company": "Indigo Manufacturing",
+      "location": "Bengaluru, Karnataka",
+      "skills": [
+        "SQL",
+        "Python",
+        "A/B testing",
+        "Statistics"
+      ],
+      "days_ago": 14,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 1200000,
+        "max": 1600000,
+        "currency": "INR",
+        "period": "year"
+      }
+    },
+    {
+      "id": "FIX-DA-020",
+      "title": "Data Analyst",
+      "company": "Clearview Telecom",
+      "location": "Bengaluru, Karnataka",
+      "skills": [
+        "SQL",
+        "Excel",
+        "Tableau",
+        "Communication"
+      ],
+      "days_ago": 22,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar."
+    },
+    {
+      "id": "FIX-DA-021",
+      "title": "Data Analyst",
+      "company": "Basalt Software",
+      "location": "Bengaluru, Karnataka",
+      "skills": [
+        "Python",
+        "SQL",
+        "Snowflake",
+        "dbt",
+        "AWS"
+      ],
+      "days_ago": 5,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 1250000,
+        "max": 1750000,
+        "currency": "INR",
+        "period": "year"
+      }
+    },
+    {
+      "id": "FIX-DA-022",
+      "title": "Data Analyst",
+      "company": "Hearth & Home",
+      "location": "Bengaluru, Karnataka",
+      "skills": [
+        "Excel",
+        "SQL",
+        "PowerBI"
+      ],
+      "days_ago": 25,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 720000,
+        "max": 980000,
+        "currency": "INR",
+        "period": "year"
+      }
+    },
+    {
+      "id": "FIX-DA-023",
+      "title": "Marketing Analyst",
+      "company": "MangoTree Commerce",
+      "location": "Bengaluru, Karnataka",
+      "skills": [
+        "SQL",
+        "Excel",
+        "Tableau"
+      ],
+      "days_ago": 17,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 900000,
+        "max": 1200000,
+        "currency": "INR",
+        "period": "year"
+      }
+    },
+    {
+      "id": "FIX-DA-024",
+      "title": "Data Analyst",
+      "company": "Sundara Analytics",
+      "location": "Bengaluru, Karnataka",
+      "skills": [
+        "SQL",
+        "Python",
+        "Excel",
+        "Tableau"
+      ],
+      "days_ago": 3,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 950000,
+        "max": 1350000,
+        "currency": "INR",
+        "period": "year"
+      }
+    },
+    {
+      "id": "FIX-DA-025",
+      "title": "Business Analyst",
+      "company": "Fintrail",
+      "location": "Bengaluru, Karnataka",
+      "skills": [
+        "SQL",
+        "Excel",
+        "PowerBI"
+      ],
+      "days_ago": 12,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 900000,
+        "max": 1300000,
+        "currency": "INR",
+        "period": "year"
+      }
+    },
+    {
+      "id": "FIX-DA-026",
+      "title": "Data Analyst",
+      "company": "Nimbus Retail",
+      "location": "Bengaluru, Karnataka",
+      "skills": [
+        "SQL",
+        "Power BI"
+      ],
+      "days_ago": 5,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar."
+    },
+    {
+      "id": "FIX-DA-027",
+      "title": "Data Analyst",
+      "company": "Bluewave Logistics",
+      "location": "Bengaluru, Karnataka",
+      "skills": [
+        "SQL",
+        "Excel",
+        "ETL"
+      ],
+      "days_ago": 19,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 60000,
+        "max": 85000,
+        "currency": "INR",
+        "period": "month"
+      }
+    },
+    {
+      "id": "FIX-DA-028",
+      "title": "Data Analyst",
+      "company": "Bharat Health Labs",
+      "location": "Bengaluru, Karnataka",
+      "skills": [
+        "SQL",
+        "Python",
+        "Statistics"
+      ],
+      "days_ago": 4,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 95000,
+        "max": 130000,
+        "currency": "INR",
+        "period": "month"
+      }
+    },
+    {
+      "id": "FIX-DA-029",
+      "title": "Data Analyst",
+      "company": "Vega Cloud",
+      "location": "Remote (India)",
+      "skills": [
+        "SQL",
+        "Python",
+        "AWS",
+        "Snowflake"
+      ],
+      "days_ago": 8,
+      "remote": true,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 1150000,
+        "max": 1550000,
+        "currency": "INR",
+        "period": "year"
+      }
+    },
+    {
+      "id": "FIX-DA-030",
+      "title": "Data Analyst",
+      "company": "Kite Financial",
+      "location": "Bengaluru, Karnataka",
+      "skills": [
+        "SQL",
+        "Excel"
+      ],
+      "days_ago": 23,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 800000,
+        "max": 1100000,
+        "currency": "INR",
+        "period": "year"
+      },
+      "salary_is_predicted": true
+    },
+    {
+      "id": "FIX-DA-031",
+      "title": "Data Analyst",
+      "company": "Meridian Consulting",
+      "location": "Pune, Maharashtra",
+      "skills": [
+        "SQL",
+        "Tableau",
+        "Communication"
+      ],
+      "days_ago": 30,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 850000,
+        "max": 1200000,
+        "currency": "INR",
+        "period": "year"
+      },
+      "only_when_broadened": true
+    },
+    {
+      "id": "FIX-DA-032",
+      "title": "Data Analyst",
+      "company": "Aster Foods",
+      "location": "Hyderabad, Telangana",
+      "skills": [
+        "Excel",
+        "SQL",
+        "PowerBI"
+      ],
+      "days_ago": 28,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 900000,
+        "max": 1250000,
+        "currency": "INR",
+        "period": "year"
+      },
+      "only_when_broadened": true
+    },
+    {
+      "id": "FIX-DA-033",
+      "title": "Business Analyst",
+      "company": "Lumen Mobility",
+      "location": "Hyderabad, Telangana",
+      "skills": [
+        "SQL",
+        "Python",
+        "Stakeholder management"
+      ],
+      "days_ago": 35,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 1000000,
+        "max": 1400000,
+        "currency": "INR",
+        "period": "year"
+      },
+      "only_when_broadened": true
+    },
+    {
+      "id": "FIX-DA-034",
+      "title": "Data Analyst",
+      "company": "Peakform Sports",
+      "location": "Chennai, Tamil Nadu",
+      "skills": [
+        "Excel",
+        "SQL",
+        "Statistics"
+      ],
+      "days_ago": 40,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 700000,
+        "max": 1000000,
+        "currency": "INR",
+        "period": "year"
+      },
+      "only_when_broadened": true
+    },
+    {
+      "id": "FIX-DA-035",
+      "title": "BI Analyst",
+      "company": "Riverstone Media",
+      "location": "Remote (India)",
+      "skills": [
+        "PowerBI",
+        "SQL",
+        "ETL"
+      ],
+      "days_ago": 33,
+      "remote": true,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 1000000,
+        "max": 1500000,
+        "currency": "INR",
+        "period": "year"
+      },
+      "only_when_broadened": true
+    },
+    {
+      "id": "FIX-DA-036",
+      "title": "Data Analyst",
+      "company": "Orbit Payments",
+      "location": "Mumbai, Maharashtra",
+      "skills": [
+        "SQL",
+        "Python",
+        "Tableau"
+      ],
+      "days_ago": 55,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 1100000,
+        "max": 1500000,
+        "currency": "INR",
+        "period": "year"
+      },
+      "only_when_second_broaden": true
+    },
+    {
+      "id": "FIX-DA-037",
+      "title": "Senior Data Analyst",
+      "company": "Greenline Energy",
+      "location": "Mumbai, Maharashtra",
+      "skills": [
+        "Python",
+        "SQL",
+        "dbt",
+        "Snowflake"
+      ],
+      "days_ago": 65,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 1600000,
+        "max": 2200000,
+        "currency": "INR",
+        "period": "year"
+      },
+      "only_when_second_broaden": true
+    },
+    {
+      "id": "FIX-DA-038",
+      "title": "Data Analyst",
+      "company": "Copperleaf Insurance",
+      "location": "Pune, Maharashtra",
+      "skills": [
+        "SQL",
+        "Excel"
+      ],
+      "days_ago": 70,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 900000,
+        "max": 1200000,
+        "currency": "INR",
+        "period": "year"
+      },
+      "only_when_second_broaden": true
+    },
+    {
+      "id": "FIX-DA-039",
+      "title": "Data Analyst",
+      "company": "Northstar EdTech",
+      "location": "Remote (India)",
+      "skills": [
+        "SQL",
+        "Python",
+        "Looker"
+      ],
+      "days_ago": 50,
+      "remote": true,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 950000,
+        "max": 1300000,
+        "currency": "INR",
+        "period": "year"
+      },
+      "only_when_second_broaden": true
+    },
+    {
+      "id": "FIX-DA-040",
+      "title": "Analytics Analyst",
+      "company": "Saffron Travel",
+      "location": "Bengaluru, Karnataka",
+      "skills": [
+        "SQL",
+        "Python",
+        "Tableau",
+        "A/B testing"
+      ],
+      "days_ago": 9,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 1000000,
+        "max": 1400000,
+        "currency": "INR",
+        "period": "year"
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+runs/
+out/
+
+# Local documents and assessment material are never part of the repository.
+*.pdf
+Joveo*.pdf
+
+.DS_Store
+Thumbs.db

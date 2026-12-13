@@ -1,0 +1,27 @@
+[project]
+name = "talent-market-scout"
+version = "1.0.0"
+description = "A human-in-the-loop LangGraph agent that turns a hiring request into an evidence-backed talent market brief."
+requires-python = ">=3.11"
+dependencies = [
+    "langgraph>=1.0,<2",
+    "langchain-core>=1.0,<2",
+    "langchain-openai>=1.0,<2",
+    "pydantic>=2.7",
+    "python-dotenv>=1.0",
+    "requests>=2.31",
+    "streamlit>=1.40",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.setuptools]
+packages = ["talent_scout"]
+
+[tool.setuptools.package-data]
+talent_scout = ["data/fixtures/*.json"]

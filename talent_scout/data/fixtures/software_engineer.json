@@ -1,0 +1,737 @@
+{
+  "dataset": "FIX-SE",
+  "note": "Synthetic, Adzuna-shaped records for offline demos and tests.",
+  "postings": [
+    {
+      "id": "FIX-SE-001",
+      "title": "Software Engineer",
+      "company": "Aventine Systems",
+      "location": "Austin, Texas",
+      "skills": [
+        "Python",
+        "AWS",
+        "Docker",
+        "SQL",
+        "Communication"
+      ],
+      "days_ago": 2,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 120000,
+        "max": 160000,
+        "currency": "USD",
+        "period": "year"
+      }
+    },
+    {
+      "id": "FIX-SE-002",
+      "title": "Backend Engineer",
+      "company": "Cobalt Labs",
+      "location": "Austin, Texas",
+      "skills": [
+        "Java",
+        "Spring",
+        "PostgreSQL",
+        "Microservices",
+        "AWS"
+      ],
+      "days_ago": 4,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 130000,
+        "max": 170000,
+        "currency": "USD",
+        "period": "year"
+      }
+    },
+    {
+      "id": "FIX-SE-003",
+      "title": "Backend Developer",
+      "company": "Redwood Software",
+      "location": "Dallas, Texas",
+      "skills": [
+        "Python",
+        "Postgres",
+        "Docker",
+        "REST APIs"
+      ],
+      "days_ago": 6,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 110000,
+        "max": 150000,
+        "currency": "USD",
+        "period": "year"
+      }
+    },
+    {
+      "id": "FIX-SE-004",
+      "title": "Software Engineer (Backend)",
+      "company": "Bluepeak Cloud",
+      "location": "Austin, Texas",
+      "skills": [
+        "Go",
+        "Kubernetes",
+        "AWS",
+        "Terraform"
+      ],
+      "days_ago": 3,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 140000,
+        "max": 180000,
+        "currency": "USD",
+        "period": "year"
+      }
+    },
+    {
+      "id": "FIX-SE-005",
+      "title": "Backend Engineer",
+      "company": "Ironclad Data",
+      "location": "Remote (US)",
+      "skills": [
+        "Python",
+        "PostgreSQL",
+        "Kafka",
+        "Redis"
+      ],
+      "days_ago": 5,
+      "remote": true,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 125000,
+        "max": 165000,
+        "currency": "USD",
+        "period": "year"
+      }
+    },
+    {
+      "id": "FIX-SE-006",
+      "title": "Senior Backend Engineer",
+      "company": "Nimbus Works",
+      "location": "Houston, Texas",
+      "skills": [
+        "Java",
+        "Microservices",
+        "Kubernetes",
+        "AWS"
+      ],
+      "days_ago": 7,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 160000,
+        "max": 200000,
+        "currency": "USD",
+        "period": "year"
+      }
+    },
+    {
+      "id": "FIX-SE-007",
+      "title": "Backend Engineer",
+      "company": "Juniper Grid",
+      "location": "Austin, Texas",
+      "skills": [
+        "Python",
+        "TypeScript",
+        "Node.js",
+        "PostgreSQL"
+      ],
+      "days_ago": 12,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 135000,
+        "max": 175000,
+        "currency": "USD",
+        "period": "year"
+      },
+      "only_when_broadened": true
+    },
+    {
+      "id": "FIX-SE-008",
+      "title": "Software Engineer",
+      "company": "Orbital Stack",
+      "location": "Dallas, Texas",
+      "skills": [
+        "JavaScript",
+        "React",
+        "Node.js",
+        "SQL"
+      ],
+      "days_ago": 14,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 115000,
+        "max": 155000,
+        "currency": "USD",
+        "period": "year"
+      },
+      "only_when_broadened": true
+    },
+    {
+      "id": "FIX-SE-009",
+      "title": "Backend Developer",
+      "company": "Larkspur Tech",
+      "location": "Houston, Texas",
+      "skills": [
+        "Python",
+        "Docker",
+        "REST APIs",
+        "Linux"
+      ],
+      "days_ago": 9,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 55,
+        "max": 70,
+        "currency": "USD",
+        "period": "hour"
+      },
+      "only_when_broadened": true
+    },
+    {
+      "id": "FIX-SE-010",
+      "title": "Senior Software Engineer",
+      "company": "Granite River",
+      "location": "Austin, Texas",
+      "skills": [
+        "Go",
+        "Microservices",
+        "Kafka",
+        "AWS"
+      ],
+      "days_ago": 10,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 165000,
+        "max": 210000,
+        "currency": "USD",
+        "period": "year"
+      },
+      "only_when_broadened": true
+    },
+    {
+      "id": "FIX-SE-011",
+      "title": "Backend Engineer",
+      "company": "Silverline AI",
+      "location": "Remote (US)",
+      "skills": [
+        "Python",
+        "PyTorch",
+        "Machine learning",
+        "AWS"
+      ],
+      "days_ago": 8,
+      "remote": true,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 140000,
+        "max": 180000,
+        "currency": "USD",
+        "period": "year"
+      },
+      "only_when_broadened": true
+    },
+    {
+      "id": "FIX-SE-012",
+      "title": "Software Engineer",
+      "company": "Pathfinder Logistics",
+      "location": "San Antonio, Texas",
+      "skills": [
+        "Java",
+        "SQL",
+        "Spring",
+        "Agile"
+      ],
+      "days_ago": 16,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 105000,
+        "max": 145000,
+        "currency": "USD",
+        "period": "year"
+      },
+      "only_when_broadened": true
+    },
+    {
+      "id": "FIX-SE-013",
+      "title": "Backend Developer",
+      "company": "Mosaic Health",
+      "location": "Dallas, Texas",
+      "skills": [
+        "Python",
+        "PostgreSQL",
+        "dbt",
+        "AWS"
+      ],
+      "days_ago": 11,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 120000,
+        "max": 160000,
+        "currency": "USD",
+        "period": "year"
+      },
+      "only_when_broadened": true
+    },
+    {
+      "id": "FIX-SE-014",
+      "title": "Software Engineer",
+      "company": "Beacon Retail",
+      "location": "Remote (Texas)",
+      "skills": [
+        "TypeScript",
+        "React",
+        "Node.js",
+        "GraphQL"
+      ],
+      "days_ago": 6,
+      "remote": true,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 110000,
+        "max": 150000,
+        "currency": "USD",
+        "period": "year"
+      },
+      "only_when_broadened": true
+    },
+    {
+      "id": "FIX-SE-015",
+      "title": "Backend Engineer",
+      "company": "Cypress Energy",
+      "location": "El Paso, Texas",
+      "skills": [
+        "Python",
+        "AWS",
+        "Terraform"
+      ],
+      "days_ago": 40,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 115000,
+        "max": 155000,
+        "currency": "USD",
+        "period": "year"
+      },
+      "only_when_broadened": true
+    },
+    {
+      "id": "FIX-SE-016",
+      "title": "Senior Backend Engineer",
+      "company": "Northgate Finance",
+      "location": "Dallas, Texas",
+      "skills": [
+        "Java",
+        "Kubernetes",
+        "Microservices",
+        "Kafka"
+      ],
+      "days_ago": 35,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 170000,
+        "max": 220000,
+        "currency": "USD",
+        "period": "year"
+      },
+      "only_when_broadened": true
+    },
+    {
+      "id": "FIX-SE-017",
+      "title": "Software Engineer",
+      "company": "Aspen Robotics",
+      "location": "Austin, Texas",
+      "skills": [
+        "Python",
+        "Docker",
+        "Linux",
+        "CI/CD"
+      ],
+      "days_ago": 45,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 60,
+        "max": 80,
+        "currency": "USD",
+        "period": "hour"
+      },
+      "only_when_broadened": true
+    },
+    {
+      "id": "FIX-SE-018",
+      "title": "Backend Developer",
+      "company": "Harborlight Media",
+      "location": "Remote (US)",
+      "skills": [
+        "Node.js",
+        "PostgreSQL",
+        "Redis",
+        "AWS"
+      ],
+      "days_ago": 38,
+      "remote": true,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 100000,
+        "max": 140000,
+        "currency": "USD",
+        "period": "year"
+      },
+      "only_when_broadened": true
+    },
+    {
+      "id": "FIX-SE-019",
+      "title": "Software Engineer",
+      "company": "Aventine Systems",
+      "location": "Austin, Texas",
+      "skills": [
+        "Python",
+        "AWS",
+        "Docker"
+      ],
+      "days_ago": 2,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar."
+    },
+    {
+      "id": "FIX-SE-020",
+      "title": "Backend Engineer",
+      "company": "Cobalt Labs",
+      "location": "Austin, Texas",
+      "skills": [
+        "Java",
+        "Spring",
+        "PostgreSQL"
+      ],
+      "days_ago": 4,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 130000,
+        "max": 170000,
+        "currency": "USD",
+        "period": "year"
+      }
+    },
+    {
+      "id": "FIX-SE-021",
+      "title": "Software Engineer",
+      "company": "Summit Payments",
+      "location": "Austin, Texas",
+      "skills": [
+        "Java",
+        "AWS",
+        "SQL",
+        "Microservices"
+      ],
+      "days_ago": 7,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 130000,
+        "max": 170000,
+        "currency": "USD",
+        "period": "year"
+      },
+      "only_when_broadened": true
+    },
+    {
+      "id": "FIX-SE-022",
+      "title": "Backend Engineer",
+      "company": "Verdant AgTech",
+      "location": "Dallas, Texas",
+      "skills": [
+        "Python",
+        "PostgreSQL",
+        "Docker",
+        "REST APIs"
+      ],
+      "days_ago": 13,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 120000,
+        "max": 160000,
+        "currency": "USD",
+        "period": "year"
+      },
+      "only_when_broadened": true
+    },
+    {
+      "id": "FIX-SE-023",
+      "title": "Software Engineer",
+      "company": "Kestrel Security",
+      "location": "Houston, Texas",
+      "skills": [
+        "Go",
+        "Kubernetes",
+        "Terraform",
+        "Linux"
+      ],
+      "days_ago": 8,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 125000,
+        "max": 165000,
+        "currency": "USD",
+        "period": "year"
+      },
+      "only_when_broadened": true
+    },
+    {
+      "id": "FIX-SE-024",
+      "title": "Senior Software Engineer",
+      "company": "Atlas Freight",
+      "location": "Austin, Texas",
+      "skills": [
+        "Java",
+        "Spring",
+        "AWS",
+        "SQL"
+      ],
+      "days_ago": 17,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 155000,
+        "max": 195000,
+        "currency": "USD",
+        "period": "year"
+      },
+      "only_when_broadened": true
+    },
+    {
+      "id": "FIX-SE-025",
+      "title": "Backend Developer",
+      "company": "Copperline Insurance",
+      "location": "Remote (US)",
+      "skills": [
+        "Python",
+        "PostgreSQL",
+        "Redis"
+      ],
+      "days_ago": 15,
+      "remote": true,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 115000,
+        "max": 150000,
+        "currency": "USD",
+        "period": "year"
+      },
+      "only_when_broadened": true
+    },
+    {
+      "id": "FIX-SE-026",
+      "title": "Software Engineer",
+      "company": "Sable Interactive",
+      "location": "Dallas, Texas",
+      "skills": [
+        "JavaScript",
+        "TypeScript",
+        "React",
+        "Node.js"
+      ],
+      "days_ago": 9,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 105000,
+        "max": 145000,
+        "currency": "USD",
+        "period": "year"
+      },
+      "only_when_broadened": true
+    },
+    {
+      "id": "FIX-SE-027",
+      "title": "Backend Engineer",
+      "company": "Tidewater Telecom",
+      "location": "Houston, Texas",
+      "skills": [
+        "Python",
+        "AWS",
+        "Kafka",
+        "Microservices"
+      ],
+      "days_ago": 11,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 130000,
+        "max": 175000,
+        "currency": "USD",
+        "period": "year"
+      },
+      "only_when_broadened": true
+    },
+    {
+      "id": "FIX-SE-028",
+      "title": "Software Engineer",
+      "company": "Pinnacle Mobility",
+      "location": "Austin, Texas",
+      "skills": [
+        "Go",
+        "Docker",
+        "Kubernetes",
+        "CI/CD"
+      ],
+      "days_ago": 4,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 140000,
+        "max": 185000,
+        "currency": "USD",
+        "period": "year"
+      },
+      "only_when_broadened": true
+    },
+    {
+      "id": "FIX-SE-029",
+      "title": "Backend Developer",
+      "company": "Bramble Commerce",
+      "location": "Remote (Texas)",
+      "skills": [
+        "Python",
+        "PostgreSQL",
+        "GraphQL",
+        "AWS"
+      ],
+      "days_ago": 18,
+      "remote": true,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 120000,
+        "max": 160000,
+        "currency": "USD",
+        "period": "year"
+      },
+      "only_when_broadened": true
+    },
+    {
+      "id": "FIX-SE-030",
+      "title": "Data Engineer (Backend)",
+      "company": "Crescent Analytics",
+      "location": "Austin, Texas",
+      "skills": [
+        "Python",
+        "SQL",
+        "Airflow",
+        "Snowflake"
+      ],
+      "days_ago": 6,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 135000,
+        "max": 175000,
+        "currency": "USD",
+        "period": "year"
+      },
+      "only_when_broadened": true
+    },
+    {
+      "id": "FIX-SE-031",
+      "title": "Software Engineer",
+      "company": "Aventine Systems",
+      "location": "Austin, Texas",
+      "skills": [
+        "Python",
+        "AWS",
+        "Docker",
+        "SQL"
+      ],
+      "days_ago": 2,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 118000,
+        "max": 158000,
+        "currency": "USD",
+        "period": "year"
+      }
+    },
+    {
+      "id": "FIX-SE-032",
+      "title": "Backend Engineer",
+      "company": "Cobalt Labs",
+      "location": "Austin, Texas",
+      "skills": [
+        "Java",
+        "Spring",
+        "PostgreSQL"
+      ],
+      "days_ago": 4,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar."
+    },
+    {
+      "id": "FIX-SE-033",
+      "title": "Software Engineer",
+      "company": "Summit Payments",
+      "location": "Austin, Texas",
+      "skills": [
+        "Java",
+        "AWS",
+        "SQL"
+      ],
+      "days_ago": 7,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "salary": {
+        "min": 130000,
+        "max": 170000,
+        "currency": "USD",
+        "period": "year"
+      },
+      "only_when_broadened": true
+    },
+    {
+      "id": "FIX-SE-034",
+      "title": "Backend Engineer",
+      "company": "Rivet Software",
+      "location": "Austin, Texas",
+      "skills": [
+        "Python",
+        "AWS",
+        "PostgreSQL",
+        "Docker"
+      ],
+      "days_ago": 12,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "only_when_broadened": true
+    },
+    {
+      "id": "FIX-SE-035",
+      "title": "Software Engineer",
+      "company": "Tarn Networks",
+      "location": "Dallas, Texas",
+      "skills": [
+        "Java",
+        "Microservices",
+        "SQL"
+      ],
+      "days_ago": 20,
+      "remote": false,
+      "summary": "Fast-moving team with a structured hiring process and a clear skills bar.",
+      "only_when_broadened": true
+    }
+  ]
+}
