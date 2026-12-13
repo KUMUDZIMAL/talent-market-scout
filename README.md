@@ -12,6 +12,7 @@ Pydantic models rather than parsing free text.
 
 ## Contents
 
+- [Live demo](#live-demo)
 - [What it does](#what-it-does)
 - [Architecture](#architecture)
 - [State](#state)
@@ -25,6 +26,14 @@ Pydantic models rather than parsing free text.
 - [Design decisions and trade-offs](#design-decisions-and-trade-offs)
 - [Known limitations](#known-limitations)
 - [Write-up](#write-up)
+
+## Live demo
+
+**https://kumudzimal-talent-scout.fly.dev/**
+
+The hosted Streamlit app runs in offline fixture mode (no API keys are configured on
+the server), so you can try the pauses, graph and brief without spending anything. To
+make it live, set the provider secrets described in [Deploy your own copy](#deploy-your-own-copy).
 
 ## What it does
 
@@ -233,6 +242,28 @@ fixture records are synthetic and Adzuna-shaped (fictional employers), so the sa
 pay figures are illustrative, not live market evidence. Re-run the commands above with
 Adzuna and an LLM key to produce live, LLM-written briefs with the same code path.
 
+## Deploy your own copy
+
+The repo includes a `Dockerfile` and `fly.toml` for [Fly.io](https://fly.io). With the
+Fly CLI logged in:
+
+```bash
+flyctl apps create <your-app-name>
+flyctl deploy --remote-only --yes
+flyctl scale count 1 --yes
+```
+
+`fly.toml` uses the Singapore region; change `primary_region` if needed. No secrets are
+required for fixture mode. For live data and LLM-written narratives:
+
+```bash
+flyctl secrets set \
+  JOBS_PROVIDER=adzuna ADZUNA_APP_ID=... ADZUNA_APP_KEY=... \
+  LLM_PROVIDER=openai LLM_MODEL=gpt-4o-mini OPENAI_API_KEY=... \
+  -a <your-app-name>
+flyctl deploy --remote-only --yes
+```
+
 ## Tests
 
 ```bash
@@ -275,7 +306,9 @@ Tests run offline in a few seconds.
   confidence/evidence clamping; the numeric sections are.
 - `MemorySaver` and `InMemoryStore` are process-local. Swap in a persistent
   checkpointer/store for production use.
-- The app is local (CLI + Streamlit); no hosted deployment is included.
+- The hosted demo is intentionally limited to the synthetic fixture provider because no
+  API keys are stored on the server; live data requires setting the secrets described
+  below.
 
 ## Write-up
 
