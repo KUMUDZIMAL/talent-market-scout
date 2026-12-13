@@ -59,10 +59,6 @@ with st.sidebar:
         "Jobs provider", ["fixture", "adzuna"], index=_default_provider_index
     )
     plan_approval = st.checkbox("Pause to approve the search plan", value=False)
-    st.caption(
-        "fixture = bundled synthetic data, no key needed. adzuna = live data; set "
-        "ADZUNA_APP_ID and ADZUNA_APP_KEY in .env."
-    )
     if (
         provider == "adzuna"
         and not load_settings(jobs_provider="adzuna").adzuna_enabled
