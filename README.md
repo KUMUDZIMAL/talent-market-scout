@@ -31,9 +31,10 @@ Pydantic models rather than parsing free text.
 
 **https://kumudzimal-talent-scout.fly.dev/**
 
-The hosted Streamlit app runs in offline fixture mode (no API keys are configured on
-the server), so you can try the pauses, graph and brief without spending anything. To
-make it live, set the provider secrets described in [Deploy your own copy](#deploy-your-own-copy).
+The hosted Streamlit app uses the **live Adzuna API** (credentials stored as encrypted
+Fly secrets) with the deterministic brief writer, so you can try the pauses, graph and
+real postings without an LLM key. Add an LLM key as described in
+[Deploy your own copy](#deploy-your-own-copy) for LLM-written narratives.
 
 ## What it does
 
@@ -306,9 +307,9 @@ Tests run offline in a few seconds.
   confidence/evidence clamping; the numeric sections are.
 - `MemorySaver` and `InMemoryStore` are process-local. Swap in a persistent
   checkpointer/store for production use.
-- The hosted demo is intentionally limited to the synthetic fixture provider because no
-  API keys are stored on the server; live data requires setting the secrets described
-  below.
+- The hosted demo uses live Adzuna data but no LLM key, so narrative fields fall back to
+  deterministic text. Salary disclosure is often sparse in live Adzuna data (especially
+  in India), so a pay band may be unavailable even when many postings are found.
 
 ## Write-up
 
