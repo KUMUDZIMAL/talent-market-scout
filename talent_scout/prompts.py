@@ -35,7 +35,9 @@ must name a realistic title, a salary band that stays inside the observed range,
 top skills to lead the job description with. Choose exactly one hiring outlook:
 Favourable (plenty of talent relative to demand), Competitive (many employers chasing the
 same profile) or Hard to fill (scarce talent or unusually high demand), with a one-line
-reason grounded in the evidence."""
+reason grounded in the evidence. If compensation.basis is "predicted", explicitly label
+the band as Adzuna-predicted and directional, never as disclosed pay. If it is "none",
+do not invent a salary band."""
 
 
 def clarify_human(request, questions) -> str:

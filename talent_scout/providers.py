@@ -88,8 +88,8 @@ def normalize_raw(
         location = location.get("display_name")
     location = location or raw.get("candidate_required_location") or "Unknown location"
 
-    salary = raw.get("salary") or {}
-    if isinstance(salary, dict):
+    salary = raw.get("salary")
+    if isinstance(salary, dict) and ("min" in salary or "max" in salary):
         salary_min = salary.get("min")
         salary_max = salary.get("max")
         salary_currency = salary.get("currency")

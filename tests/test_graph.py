@@ -4,7 +4,14 @@ from talent_scout import nodes as nodes_module
 from talent_scout.config import load_settings
 from talent_scout.nodes import ScoutNodes
 from talent_scout.runner import run_agent, write_outputs
-from talent_scout.schemas import JobPosting, SearchPlan
+from talent_scout.schemas import (
+    HiringRequest,
+    Insight,
+    JobPosting,
+    MarketStats,
+    SalaryStats,
+    SearchPlan,
+)
 
 
 def settings(**overrides):
@@ -143,6 +150,54 @@ def test_plan_edit_recomputes_country(monkeypatch):
     assert result["plan"].target_postings == 60
     assert result["plan_decision"] == "edited by the user"
     assert result["assumptions"]
+
+
+def test_write_brief_keeps_predicted_compensation_low():
+    stats = MarketStats(
+        postings_analysed=10,
+        compensation=SalaryStats(
+            currency="USD",
+            basis="predicted",
+            disclosed_count=0,
+            disclosed_share=0.0,
+            predicted_count=10,
+            predicted_share=1.0,
+            median=100000,
+            p25=90000,
+            p75=110000,
+        ),
+    )
+    state = {
+        "request": HiringRequest(role="Data Analyst", location="Bangalore"),
+        "stats": stats,
+        "insights": [
+            Insight(
+                dimension="Compensation",
+                text="Predicted band only.",
+                confidence="Low",
+                evidence_count=10,
+            )
+        ],
+        "llm_insights": [],
+        "postings": [],
+        "clarifications": [],
+        "attempts": [],
+        "assumptions": [],
+        "warnings": [],
+        "raw_fetched": 0,
+        "broadened": False,
+        "llm_used": False,
+    }
+
+    result = ScoutNodes(settings()).write_brief(state)
+    brief = result["brief"]
+    compensation = next(
+        insight for insight in brief.insights if insight.dimension == "Compensation"
+    )
+
+    assert compensation.confidence == "Low"
+    assert brief.recommendations.salary_basis == "predicted"
+    assert "predicted" in brief.recommendations.note.lower()
 
 
 def test_plan_approval_without_changes_is_not_marked_as_edited(monkeypatch):

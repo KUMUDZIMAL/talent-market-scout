@@ -68,7 +68,10 @@ plan if the model makes no calls or the calls fail. This keeps the model in char
 without making the graph depend on it.
 
 The brief is produced through Pydantic schemas (`BriefDraft` → `MarketBrief`), never by
-parsing prose. `MarketBrief` is written as JSON and rendered to Markdown.
+parsing prose. `MarketBrief` is written as JSON and rendered to Markdown. Confidence is
+volume-based and explained in the README: 15+ supporting postings is High, 5–14 Medium,
+under 5 Low. The hiring outlook uses fixed thresholds, so the same evidence cannot be
+described two different ways.
 
 ## Human-in-the-loop
 
@@ -93,7 +96,9 @@ graph itself is unchanged.
   in every sample's run notes.
 - **Salary blindness.** Only structured salary fields are used. Postings that mention
   pay in prose are counted as non-disclosing, which can understate disclosure and skew
-  the band. Hourly conversions assume 2,080 hours; static FX rates are approximate.
+  the band. When nothing is disclosed, an Adzuna-predicted band is shown as a labelled
+  fallback and is always Low confidence; it is never mixed with disclosed pay. Hourly
+  conversions assume 2,080 hours; static FX rates are approximate.
 - **Thin markets.** When Adzuna returns few relevant postings, two broadenings may not
   be enough. The brief then reports low confidence, but the outlook can only be as good
   as the sample. Very niche roles may fetch adjacent titles that pass the title filter

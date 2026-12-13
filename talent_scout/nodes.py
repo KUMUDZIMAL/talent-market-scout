@@ -601,6 +601,7 @@ class ScoutNodes:
         stats = state["stats"]
         total = stats.postings_analysed
         warnings: list[str] = []
+        predicted_comp = stats.compensation.basis == "predicted"
 
         insights: list[Insight] = []
         seen_text: set[str] = set()
@@ -612,11 +613,16 @@ class ScoutNodes:
                 continue
             seen_text.add(key)
             evidence = max(0, min(int(insight.evidence_count), total))
+            confidence = (
+                "Low"
+                if predicted_comp and insight.dimension == "Compensation"
+                else confidence_for(evidence)
+            )
             insights.append(
                 Insight(
                     dimension=insight.dimension,
                     text=insight.text.strip(),
-                    confidence=confidence_for(evidence),
+                    confidence=confidence,
                     evidence_count=evidence,
                 )
             )

@@ -1,6 +1,6 @@
 # Talent market brief: Data Analyst in Bangalore
 
-*Generated 2026-12-13 18:10 UTC Â· 24 relevant postings analysed*
+*Generated 2026-12-13 20:48 UTC Â· 24 relevant postings analysed*
 
 ## Summary
 

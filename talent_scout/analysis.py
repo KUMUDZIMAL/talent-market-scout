@@ -638,13 +638,19 @@ def percentile(values: Sequence[float], fraction: float) -> float:
 
 
 def salary_stats(postings: Sequence[JobPosting], report_currency: str) -> SalaryStats:
+    """Compute pay from disclosed salaries; use predicted pay only as a labelled fallback.
+
+    Disclosed and predicted salaries are never mixed: a predicted band must not look
+    like evidence that employers published pay.
+    """
+
     report_currency = (report_currency or "USD").upper()
-    values: list[float] = []
-    converted: set[str] = set()
+    disclosed_values: list[float] = []
+    predicted_values: list[float] = []
+    disclosed_converted: set[str] = set()
+    predicted_converted: set[str] = set()
 
     for posting in postings:
-        if posting.salary_is_predicted:
-            continue
         low = posting.salary_min
         high = posting.salary_max
         if low is None and high is None:
@@ -667,17 +673,40 @@ def salary_stats(postings: Sequence[JobPosting], report_currency: str) -> Salary
         converted_value = convert_currency(midpoint, source_currency, report_currency)
         if converted_value is None:
             continue
-        if source_currency != report_currency:
-            converted.add(source_currency)
-        values.append(converted_value)
+
+        if posting.salary_is_predicted:
+            predicted_values.append(converted_value)
+            if source_currency != report_currency:
+                predicted_converted.add(source_currency)
+        else:
+            disclosed_values.append(converted_value)
+            if source_currency != report_currency:
+                disclosed_converted.add(source_currency)
 
     total = len(postings)
-    disclosed = len(values)
+    if disclosed_values:
+        basis = "disclosed"
+        values = disclosed_values
+        converted = disclosed_converted
+    elif predicted_values:
+        basis = "predicted"
+        values = predicted_values
+        converted = predicted_converted
+    else:
+        basis = "none"
+        values = []
+        converted = set()
+
+    disclosed = len(disclosed_values)
+    predicted = len(predicted_values)
     stats = SalaryStats(
         currency=report_currency,
         period="year",
+        basis=basis,
         disclosed_count=disclosed,
         disclosed_share=(disclosed / total) if total else 0.0,
+        predicted_count=predicted,
+        predicted_share=(predicted / total) if total else 0.0,
         converted_currencies=sorted(converted),
     )
     if values:
@@ -820,11 +849,25 @@ def deterministic_insights(stats: MarketStats, min_postings: int) -> list[Insigh
                 evidence_count=comp.disclosed_count,
             )
         )
+    elif comp.predicted_count:
+        insights.append(
+            Insight(
+                dimension="Compensation",
+                text=(
+                    f"No postings disclosed pay. Adzuna predicted salaries suggest a median of "
+                    f"{_fmt_money(comp.median, comp.currency)} per year (middle 50%: "
+                    f"{_fmt_money(comp.p25, comp.currency)} to {_fmt_money(comp.p75, comp.currency)}) "
+                    f"across {comp.predicted_count} postings; treat this band as directional only."
+                ),
+                confidence="Low",
+                evidence_count=comp.predicted_count,
+            )
+        )
     else:
         insights.append(
             Insight(
                 dimension="Compensation",
-                text="No postings disclosed usable salary data, so no pay range can be reported.",
+                text="No postings disclosed or predicted usable salary data, so no pay range can be reported.",
                 confidence="Low",
                 evidence_count=0,
             )
@@ -859,17 +902,33 @@ def deterministic_insights(stats: MarketStats, min_postings: int) -> list[Insigh
         )
 
     if total and comp.disclosed_share < 0.5:
+        if comp.basis == "predicted":
+            text = (
+                f"Only {comp.disclosed_share:.0%} of postings disclose pay; the salary band uses "
+                f"{comp.predicted_count} Adzuna-predicted salaries and is directional, not disclosed evidence."
+            )
+            confidence = "Low"
+            evidence = comp.predicted_count
+        elif comp.basis == "disclosed":
+            text = (
+                f"Only {comp.disclosed_share:.0%} of postings disclose pay, so the salary band is "
+                "directional rather than a precise benchmark."
+            )
+            confidence = "Low" if comp.disclosed_count < MEDIUM_EVIDENCE else "Medium"
+            evidence = comp.disclosed_count
+        else:
+            text = (
+                f"Only {comp.disclosed_share:.0%} of postings disclose pay, and no predicted "
+                "salaries were available, so no salary band is reported."
+            )
+            confidence = "Low"
+            evidence = 0
         insights.append(
             Insight(
                 dimension="Data quality",
-                text=(
-                    f"Only {comp.disclosed_share:.0%} of postings disclose pay, so the salary band is "
-                    "directional rather than a precise benchmark."
-                ),
-                confidence="Low"
-                if comp.disclosed_count < MEDIUM_EVIDENCE
-                else "Medium",
-                evidence_count=comp.disclosed_count,
+                text=text,
+                confidence=confidence,
+                evidence_count=evidence,
             )
         )
 
@@ -951,19 +1010,27 @@ def deterministic_recommendation(
 ) -> Recommendation:
     comp = stats.compensation
     top_skills = [item.skill for item in stats.skills.top_skills[:5]]
-    if comp.median is not None:
+    if comp.median is not None and comp.basis == "predicted":
+        low = nice_round(comp.p25 if comp.p25 is not None else comp.median * 0.9)
+        high = nice_round(comp.p75 if comp.p75 is not None else comp.median * 1.1)
+        note = (
+            f"No postings disclosed pay; band is from {comp.predicted_count} Adzuna-predicted "
+            "salaries and is directional."
+        )
+    elif comp.median is not None:
         low = nice_round(comp.p25 if comp.p25 is not None else comp.median * 0.9)
         high = nice_round(comp.p75 if comp.p75 is not None else comp.median * 1.1)
         note = f"Band is the observed middle 50% of {comp.disclosed_count} disclosed salaries."
     else:
         low = high = None
-        note = "Not enough disclosed salaries to recommend a band; collect pay expectations directly."
+        note = "Not enough disclosed or predicted salaries to recommend a band; collect pay expectations directly."
     return Recommendation(
         job_title=recommended_title(request),
         salary_band_low=low,
         salary_band_high=high,
         currency=comp.currency,
         period="year",
+        salary_basis=comp.basis,
         top_skills=top_skills,
         note=note,
     )
@@ -976,11 +1043,15 @@ def deterministic_summary(stats: MarketStats, request: HiringRequest) -> str:
         ", ".join(item.skill for item in stats.skills.top_skills[:3])
         or "no dominant skill"
     )
-    pay = (
-        f"a disclosed median of {_fmt_money(comp.median, comp.currency)}"
-        if comp.median is not None
-        else "little disclosed pay"
-    )
+    if comp.median is None:
+        pay = "little disclosed or predicted pay"
+    elif comp.basis == "predicted":
+        pay = (
+            f"no disclosed pay and a directional predicted median of "
+            f"{_fmt_money(comp.median, comp.currency)}"
+        )
+    else:
+        pay = f"a disclosed median of {_fmt_money(comp.median, comp.currency)}"
     return (
         f"I found {total} relevant postings for {request.role} in {request.location}, with {pay}. "
         f"Employers most often ask for {top}. "
@@ -1035,13 +1106,14 @@ def render_markdown(brief) -> str:
     rec = brief.recommendations
     lines.append(f"- **Suggested title:** {rec.job_title}")
     if rec.salary_band_low is not None and rec.salary_band_high is not None:
+        basis_label = " (predicted)" if rec.salary_basis == "predicted" else ""
         lines.append(
             f"- **Salary band:** {rec.currency} {rec.salary_band_low:,.0f} to "
-            f"{rec.salary_band_high:,.0f} per {rec.period}"
+            f"{rec.salary_band_high:,.0f} per {rec.period}{basis_label}"
         )
     else:
         lines.append(
-            "- **Salary band:** insufficient disclosed salary data to recommend one"
+            "- **Salary band:** insufficient disclosed or predicted salary data to recommend one"
         )
     if rec.top_skills:
         lines.append(

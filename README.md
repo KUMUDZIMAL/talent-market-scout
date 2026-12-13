@@ -152,9 +152,18 @@ store for cross-process persistence.
 
 - Postings are normalised into `JobPosting`, deduplicated on normalised
   title + employer + location, preferring records with salary and richer descriptions.
-- Salaries are annualised (hour × 2080, month × 12, day × 260), mixed currencies are
-  converted with static approximate rates, and predicted salaries are excluded from
-  disclosed-pay statistics. Median, P25 and P75 are computed over disclosed postings.
+- Salaries are annualised (hour × 2080, month × 12, day × 260) and mixed currencies
+  are converted with static approximate rates. Disclosed and predicted salaries are
+  never mixed: disclosed pay is always preferred, and an Adzuna-predicted band is used
+  only when no posting discloses pay. Predicted bands are labelled and always `Low`
+  confidence; the disclosed-pay share stays the true share.
+- **Confidence thresholds:** a finding backed by 15+ postings is `High` (counts and
+  medians are reasonably stable), 5-14 is `Medium` (partial/noisy), and fewer than 5 is
+  `Low` (directional only). Compensation counts disclosed postings, or predicted
+  postings when the labelled fallback is used.
+- **Hiring outlook rules:** fewer than 8 relevant postings is `Hard to fill`; a top-three
+  employer share of 55%+ (or 40%+ with 30%+ senior titles) is `Hard to fill`; 20+
+  postings across 8+ employers is `Competitive`; otherwise it is `Favourable`.
 - Skills are counted once per posting using a curated alias dictionary, so
   `Postgres` / `PostgreSQL` and `K8s` / `Kubernetes` merge.
 - Demand, recency, employer concentration and senior-title share are computed directly
@@ -273,7 +282,8 @@ pytest
 
 The suite covers salary annualisation and currency conversion, percentile maths,
 dedupe/alias behaviour, ambiguity detection, search planning, outlook thresholds,
-fixture filtering and both end-to-end graph paths (clear and ambiguous + resume).
+predicted-salary fallback, fixture filtering and both end-to-end graph paths (clear and
+ambiguous + resume).
 Tests run offline in a few seconds.
 
 ## Design decisions and trade-offs
@@ -288,8 +298,8 @@ Tests run offline in a few seconds.
 - **Explicit graph over an agent executor.** Nodes, routing and state are inspectable
   and testable; the retry loop and the pause are graph concerns, not prompt tricks.
 - **Grounded salary band.** Recommendations are clamped to the observed middle 50%;
-  predicted salaries are excluded from disclosed-pay statistics and the share of
-  postings that disclose pay is reported.
+  predicted pay is a labelled, `Low`-confidence fallback used only when nothing is
+  disclosed, and the share of postings that disclose pay is always reported.
 - **Graceful degradation.** Missing keys, API failures, empty result sets and malformed
   LLM output all lead to a completed brief with warnings rather than a crash.
 
@@ -309,7 +319,9 @@ Tests run offline in a few seconds.
   checkpointer/store for production use.
 - The hosted demo uses live Adzuna data but no LLM key, so narrative fields fall back to
   deterministic text. Salary disclosure is often sparse in live Adzuna data (especially
-  in India), so a pay band may be unavailable even when many postings are found.
+  in India); when nothing is disclosed the band comes from Adzuna predictions, is marked
+  `predicted`, and is always `Low` confidence. If no predicted pay exists either, no band
+  is shown.
 
 ## Write-up
 

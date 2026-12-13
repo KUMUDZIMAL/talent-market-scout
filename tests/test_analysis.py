@@ -4,6 +4,7 @@ from talent_scout.analysis import (
     annualize_salary,
     build_search_plan,
     dedupe_postings,
+    deterministic_insights,
     deterministic_recommendation,
     extract_skills,
     filter_relevant,
@@ -68,8 +69,11 @@ def test_salary_stats_annualises_skips_missing_and_predicted():
         ),
     ]
     stats = salary_stats(postings, "USD")
+    assert stats.basis == "disclosed"
     assert stats.disclosed_count == 2
     assert stats.disclosed_share == 0.5
+    assert stats.predicted_count == 1
+    assert stats.predicted_share == 0.25
     assert stats.median == (110000 + 114400) / 2
 
 
@@ -83,9 +87,48 @@ def test_currency_conversion_uses_static_rates():
         )
     ]
     stats = salary_stats(postings, "USD")
+    assert stats.basis == "disclosed"
     assert stats.disclosed_count == 1
     assert stats.median == 1000000 * 0.0118
     assert stats.converted_currencies == ["INR"]
+
+
+def test_predicted_salary_is_a_labelled_low_confidence_fallback():
+    postings = [
+        posting(
+            id=str(index),
+            salary_min=90000,
+            salary_max=110000,
+            salary_currency="USD",
+            salary_period="year",
+            salary_is_predicted=True,
+        )
+        for index in range(3)
+    ]
+    stats = salary_stats(postings, "USD")
+
+    assert stats.basis == "predicted"
+    assert stats.disclosed_count == 0
+    assert stats.disclosed_share == 0.0
+    assert stats.predicted_count == 3
+    assert stats.predicted_share == 1.0
+    assert stats.median == 100000
+
+    market = MarketStats(postings_analysed=3, compensation=stats)
+    compensation = next(
+        insight
+        for insight in deterministic_insights(market, 8)
+        if insight.dimension == "Compensation"
+    )
+    assert compensation.confidence == "Low"
+
+    recommendation = deterministic_recommendation(
+        market, HiringRequest(role="Data Analyst", location="Bangalore")
+    )
+    assert recommendation.salary_basis == "predicted"
+    assert recommendation.salary_band_low == 100000
+    assert recommendation.salary_band_high == 100000
+    assert "predicted" in recommendation.note.lower()
 
 
 def test_dedupe_prefers_richer_record_and_ignores_location_suffixes():
@@ -173,6 +216,14 @@ def test_recommendation_without_salary_has_no_band():
     )
     assert recommendation.salary_band_low is None
     assert recommendation.salary_band_high is None
+    assert recommendation.salary_basis == "none"
+
+    quality = next(
+        insight
+        for insight in deterministic_insights(stats, 8)
+        if insight.dimension == "Data quality"
+    )
+    assert "no salary band is reported" in quality.text
 
 
 def test_outlook_thresholds():

@@ -3,7 +3,12 @@ from unittest.mock import Mock, patch
 import requests
 
 from talent_scout.config import load_settings
-from talent_scout.providers import fetch_adzuna, load_fixture_postings, make_search_tool
+from talent_scout.providers import (
+    fetch_adzuna,
+    load_fixture_postings,
+    make_search_tool,
+    normalize_raw,
+)
 from talent_scout.schemas import SearchPlan
 
 
@@ -30,6 +35,26 @@ def test_search_tool_returns_serialisable_payload():
     assert result["provider"] == "fixture"
     assert result["postings"]
     assert any("synthetic" in warning.lower() for warning in result["warnings"])
+
+
+def test_normalize_raw_reads_adzuna_top_level_salary():
+    raw = {
+        "id": "1",
+        "title": "Data Analyst",
+        "company": {"display_name": "Example"},
+        "location": {"display_name": "Austin, Texas"},
+        "created": "2026-12-01T00:00:00Z",
+        "salary_min": 100000,
+        "salary_max": 120000,
+        "salary_is_predicted": 1,
+    }
+    posting = normalize_raw(raw, "adzuna", "USD")
+
+    assert posting.salary_min == 100000
+    assert posting.salary_max == 120000
+    assert posting.salary_currency == "USD"
+    assert posting.salary_period == "year"
+    assert posting.salary_is_predicted is True
 
 
 def adzuna_settings():

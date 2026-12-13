@@ -9,6 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 Confidence = Literal["High", "Medium", "Low"]
 Outlook = Literal["Favourable", "Competitive", "Hard to fill"]
+SalaryBasis = Literal["disclosed", "predicted", "none"]
 Dimension = Literal["Demand", "Compensation", "Skills", "Competition", "Data quality"]
 QuestionField = Literal["role", "location", "details"]
 SalaryPeriod = Literal["year", "month", "day", "hour", "unknown"]
@@ -153,8 +154,11 @@ class DemandStats(BaseModel):
 class SalaryStats(BaseModel):
     currency: str = "USD"
     period: str = "year"
+    basis: SalaryBasis = "none"
     disclosed_count: int = 0
     disclosed_share: float = 0.0
+    predicted_count: int = 0
+    predicted_share: float = 0.0
     median: float | None = None
     p25: float | None = None
     p75: float | None = None
@@ -208,6 +212,7 @@ class Recommendation(BaseModel):
     salary_band_high: float | None = None
     currency: str | None = None
     period: str = "year"
+    salary_basis: SalaryBasis = "none"
     top_skills: list[str] = Field(default_factory=list)
     note: str = ""
 
