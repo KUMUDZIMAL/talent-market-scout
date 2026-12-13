@@ -586,9 +586,22 @@ def filter_relevant(
         )
         return [posting for _, posting in scored]
 
-    # Nothing matched on the title: keep the fetched sample rather than dropping
-    # everything, and let the brief label the evidence as partial.
-    return list(postings)
+    # No title match. Fall back to the description before giving up, but never
+    # treat a loosely related API result as evidence: a thin brief is better
+    # than confident garbage.
+    text_scored: list[tuple[int, JobPosting]] = []
+    for posting in postings:
+        score = len(meaningful_tokens(posting.text) & target_tokens)
+        if score:
+            text_scored.append((score, posting))
+    text_scored.sort(
+        key=lambda item: (
+            item[0],
+            item[1].created or datetime.min.replace(tzinfo=UTC),
+        ),
+        reverse=True,
+    )
+    return [posting for _, posting in text_scored]
 
 
 def annualize_salary(value: float, period: str) -> float | None:

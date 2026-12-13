@@ -264,9 +264,10 @@ def fetch_adzuna(
                     response.raise_for_status()
                     data = response.json()
                     break
-                except requests.RequestException as exc:
+                except (requests.RequestException, ValueError) as exc:
                     warnings.append(
-                        f"Adzuna request failed for '{title}' (page {page}): {exc}"
+                        f"Adzuna request failed or returned invalid JSON for "
+                        f"'{title}' (page {page}): {exc}"
                     )
                     continue
             if not data:

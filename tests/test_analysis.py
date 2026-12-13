@@ -4,7 +4,9 @@ from talent_scout.analysis import (
     annualize_salary,
     build_search_plan,
     dedupe_postings,
+    deterministic_recommendation,
     extract_skills,
+    filter_relevant,
     heuristic_questions,
     hiring_outlook,
     parse_title_variants,
@@ -12,7 +14,7 @@ from talent_scout.analysis import (
     salary_stats,
     title_variants,
 )
-from talent_scout.schemas import HiringRequest, JobPosting, MarketStats
+from talent_scout.schemas import HiringRequest, JobPosting, MarketStats, SearchPlan
 
 
 def posting(**overrides):
@@ -143,6 +145,34 @@ def test_parse_title_variants_cleans_dedupes_and_limits():
         "BI analyst",
     ]
     assert parse_title_variants("a,b,c,d,e,f") == ["a", "b", "c", "d", "e"]
+
+
+def test_relevance_rejects_unrelated_postings_and_uses_description():
+    plan = SearchPlan(
+        title_variants=["marine biologist"],
+        location="Ladakh",
+        country="in",
+    )
+    unrelated = posting(
+        title="Registered Nurse", description="patient care and hospital shifts"
+    )
+    related = posting(
+        id="2",
+        title="Field Researcher",
+        description="marine biologist field surveys",
+    )
+
+    assert filter_relevant([unrelated], plan) == []
+    assert [item.id for item in filter_relevant([unrelated, related], plan)] == ["2"]
+
+
+def test_recommendation_without_salary_has_no_band():
+    stats = MarketStats(postings_analysed=5)
+    recommendation = deterministic_recommendation(
+        stats, HiringRequest(role="Data Analyst", location="Bangalore")
+    )
+    assert recommendation.salary_band_low is None
+    assert recommendation.salary_band_high is None
 
 
 def test_outlook_thresholds():

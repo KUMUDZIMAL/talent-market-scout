@@ -4,7 +4,7 @@ from talent_scout import nodes as nodes_module
 from talent_scout.config import load_settings
 from talent_scout.nodes import ScoutNodes
 from talent_scout.runner import run_agent, write_outputs
-from talent_scout.schemas import SearchPlan
+from talent_scout.schemas import JobPosting, SearchPlan
 
 
 def settings(**overrides):
@@ -68,6 +68,53 @@ def test_answers_can_be_a_positional_list():
         answers=["Software Engineer", "Dallas, Texas"],
     )
     assert state["brief"].location == "Dallas, Texas"
+
+
+def test_niche_role_with_no_postings_still_returns_a_brief():
+    state = run_agent(settings(), "Marine Biologist", "Ladakh", answers={})
+    brief = state["brief"]
+
+    assert brief.evidence_postings == 0
+    assert brief.hiring_outlook == "Hard to fill"
+    assert brief.recommendations.salary_band_low is None
+    assert any("thin" in insight.text.lower() for insight in brief.insights)
+    assert any(
+        "No bundled fixture matches" in warning for warning in brief.run_notes.warnings
+    )
+
+
+def test_vague_answers_keep_the_original_request_and_continue():
+    state = run_agent(
+        settings(),
+        "Engineer",
+        "Texas",
+        answers=["not sure", "not sure"],
+    )
+    brief = state["brief"]
+
+    assert brief.role == "Engineer"
+    assert brief.location == "Texas"
+    assert any(
+        "vague" in assumption.lower() for assumption in brief.run_notes.assumptions
+    )
+    assert brief.evidence_postings > 0
+
+
+def test_large_result_sets_fan_out_into_batches():
+    llm_settings = settings(
+        llm_provider="openai",
+        llm_base_url="http://localhost:1/v1",
+        batch_size=40,
+    )
+    postings = [
+        JobPosting(id=str(index), title="Data Analyst", company="Example", location="Y")
+        for index in range(205)
+    ]
+
+    sends = ScoutNodes(llm_settings).route_batches({"relevant_postings": postings})
+
+    assert len(sends) == 6
+    assert [len(send.arg["batch"]) for send in sends] == [40, 40, 40, 40, 40, 5]
 
 
 def test_plan_edit_recomputes_country(monkeypatch):

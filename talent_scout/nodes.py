@@ -472,13 +472,21 @@ class ScoutNodes:
 
     def assess_sufficiency(self, state):
         plan: SearchPlan = state["plan"]
-        relevant = filter_relevant(state.get("postings", []), plan)
+        fetched = state.get("postings", [])
+        relevant = filter_relevant(fetched, plan)
         attempt = int(state.get("search_attempts", 0))
         needs_more = len(relevant) < self.settings.min_postings
         can_broaden = needs_more and attempt < self.settings.max_broaden_attempts
+        warnings: list[str] = []
+        if fetched and not relevant and not can_broaden:
+            warnings.append(
+                f"Fetched {len(fetched)} postings, but none matched the requested titles closely; "
+                "the brief treats the evidence as thin rather than using unrelated jobs."
+            )
         return {
             "relevant_postings": relevant,
             "needs_broadening": can_broaden,
+            "warnings": warnings,
         }
 
     def broaden_search(self, state):
