@@ -240,6 +240,7 @@ class RunNotes(BaseModel):
     postings_after_dedupe: int = 0
     postings_analysed: int = 0
     broadening_used: bool = False
+    fallback_used: bool = False
     assumptions: list[str] = Field(default_factory=list)
     warnings: list[str] = Field(default_factory=list)
     provider: str = "fixture"

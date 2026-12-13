@@ -20,10 +20,8 @@ st.caption(
 )
 
 
-def _new_session(
-    role: str, location: str, details: str, provider: str, plan_approval: bool
-) -> None:
-    settings = load_settings(jobs_provider=provider, enable_plan_approval=plan_approval)
+def _new_session(role: str, location: str, details: str, plan_approval: bool) -> None:
+    settings = load_settings(enable_plan_approval=plan_approval)
     st.session_state.settings = settings
     st.session_state.app = build_graph(settings)
     st.session_state.thread = f"ui-{uuid.uuid4().hex[:10]}"
@@ -43,28 +41,20 @@ def _resume(value) -> None:
 
 
 _initial_settings = load_settings()
-_default_provider_index = (
-    1
-    if _initial_settings.jobs_provider == "adzuna" and _initial_settings.adzuna_enabled
-    else 0
-)
 
 with st.sidebar:
     st.header("Hiring request")
     role = st.text_input("Role", "Data Analyst")
     location = st.text_input("Location", "Bangalore")
     details = st.text_input("Details (optional)", "")
-    provider = st.selectbox(
-        "Jobs provider", ["fixture", "adzuna"], index=_default_provider_index
-    )
     plan_approval = st.checkbox("Pause to approve the search plan", value=False)
     if (
-        provider == "adzuna"
-        and not load_settings(jobs_provider="adzuna").adzuna_enabled
+        _initial_settings.jobs_provider == "adzuna"
+        and not _initial_settings.adzuna_enabled
     ):
         st.warning(
-            "Adzuna credentials not configured. Add ADZUNA_APP_ID and ADZUNA_APP_KEY "
-            "in .env or Fly secrets, or use fixture mode."
+            "Adzuna credentials are not configured. This run will use the bundled "
+            "synthetic fallback data instead of live postings."
         )
     started = st.button("Run agent", type="primary", use_container_width=True)
     if st.button("Reset", use_container_width=True):
@@ -73,7 +63,7 @@ with st.sidebar:
         st.rerun()
 
 if started:
-    _new_session(role, location, details, provider, plan_approval)
+    _new_session(role, location, details, plan_approval)
     st.rerun()
 
 state = st.session_state.get("state")
@@ -154,6 +144,11 @@ if interrupts:
 brief = state.get("brief")
 if brief:
     st.success(f"Hiring outlook: {brief.hiring_outlook}")
+    if brief.run_notes.fallback_used:
+        st.warning(
+            "Adzuna was unavailable, so this brief uses bundled synthetic fallback data. "
+            "The figures are illustrative, not live market evidence."
+        )
     st.markdown(render_markdown(brief))
     col1, col2 = st.columns(2)
     col1.download_button(

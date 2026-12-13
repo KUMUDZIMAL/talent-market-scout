@@ -48,6 +48,7 @@ class ScoutState(TypedDict, total=False):
     attempts: Annotated[list[SearchAttempt], operator.add]
     needs_broadening: bool
     broadened: bool
+    fallback_used: bool
 
     # Analysis and output
     stats: MarketStats

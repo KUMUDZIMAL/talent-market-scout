@@ -1134,7 +1134,10 @@ def render_markdown(brief) -> str:
     else:
         lines.append("No clarifying questions were needed.")
         lines.append("")
-    lines.append(f"- Provider: `{notes.provider}`; LLM used: {notes.llm_used}")
+    fallback = " (fallback: synthetic fixture)" if notes.fallback_used else ""
+    lines.append(
+        f"- Provider: `{notes.provider}`{fallback}; LLM used: {notes.llm_used}"
+    )
     lines.append(
         f"- Postings fetched: {notes.postings_fetched}; after dedupe: {notes.postings_after_dedupe}; analysed: {notes.postings_analysed}"
     )
@@ -1169,6 +1172,7 @@ def build_run_notes(
     after_dedupe: int,
     analysed: int,
     broadened: bool,
+    fallback_used: bool,
     assumptions: Sequence[str],
     warnings: Sequence[str],
     provider: str,
@@ -1182,6 +1186,7 @@ def build_run_notes(
         postings_after_dedupe=after_dedupe,
         postings_analysed=analysed,
         broadening_used=broadened,
+        fallback_used=fallback_used,
         assumptions=list(assumptions),
         warnings=list(warnings),
         provider=provider,

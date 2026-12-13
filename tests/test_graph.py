@@ -31,6 +31,7 @@ def test_clear_request_skips_the_pause_and_writes_a_brief(tmp_path: Path):
     assert brief.recommendations.top_skills
     assert any(insight.dimension == "Compensation" for insight in brief.insights)
     assert brief.run_notes.provider == "fixture"
+    assert brief.run_notes.fallback_used is False
 
     paths = write_outputs(state, tmp_path)
     assert (
@@ -75,6 +76,27 @@ def test_answers_can_be_a_positional_list():
         answers=["Software Engineer", "Dallas, Texas"],
     )
     assert state["brief"].location == "Dallas, Texas"
+
+
+def test_adzuna_failure_falls_back_to_fixture_with_a_label():
+    adzuna_settings = load_settings(
+        jobs_provider="adzuna", llm_provider="none"
+    ).with_overrides(adzuna_app_id=None, adzuna_app_key=None)
+    assert not adzuna_settings.adzuna_enabled
+
+    state = run_agent(adzuna_settings, "Data Analyst", "Bangalore", answers={})
+    brief = state["brief"]
+
+    assert brief.evidence_postings > 0
+    assert brief.run_notes.fallback_used is True
+    assert brief.run_notes.provider == "adzuna"
+    assert any(
+        "synthetic" in assumption.lower() for assumption in brief.run_notes.assumptions
+    )
+    assert any(
+        "Adzuna returned no usable postings" in warning
+        for warning in brief.run_notes.warnings
+    )
 
 
 def test_niche_role_with_no_postings_still_returns_a_brief():

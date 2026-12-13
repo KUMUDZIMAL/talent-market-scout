@@ -1,7 +1,7 @@
 {
   "role": "Data Analyst",
   "location": "Bangalore",
-  "generated_at": "2026-12-13 20:48 UTC",
+  "generated_at": "2026-12-13 21:05 UTC",
   "provider": "fixture",
   "llm_used": false,
   "engineering_notes": {
@@ -26,6 +26,7 @@
     "postings_after_dedupe": 26,
     "postings_analysed": 24,
     "broadening_used": false,
+    "fallback_used": false,
     "assumptions": [
       "Jobs data came from the bundled synthetic fixture provider, not a live market. Re-run with JOBS_PROVIDER=adzuna for real evidence."
     ],
@@ -34,6 +35,6 @@
     ],
     "provider": "fixture",
     "llm_used": false,
-    "generated_at": "2026-12-13 20:48 UTC"
+    "generated_at": "2026-12-13 21:05 UTC"
   }
 }

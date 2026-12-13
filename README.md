@@ -36,6 +36,11 @@ Fly secrets) with the deterministic brief writer, so you can try the pauses, gra
 real postings without an LLM key. Add an LLM key as described in
 [Deploy your own copy](#deploy-your-own-copy) for LLM-written narratives.
 
+There is no provider selector in the UI. If Adzuna credentials are missing or the live
+fetch returns no usable postings, the agent automatically falls back to the bundled
+synthetic fixtures and labels the brief and run notes as a fallback; it never presents
+synthetic numbers as live market evidence.
+
 ## What it does
 
 Input:
@@ -322,6 +327,9 @@ Tests run offline in a few seconds.
   in India); when nothing is disclosed the band comes from Adzuna predictions, is marked
   `predicted`, and is always `Low` confidence. If no predicted pay exists either, no band
   is shown.
+- If the live jobs API is unavailable, the UI quietly falls back to synthetic fixture
+  data for known roles and labels the brief prominently. That keeps the demo running, but
+  those numbers are illustrative and must not be read as a live market sample.
 
 ## Write-up
 

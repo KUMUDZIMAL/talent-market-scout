@@ -375,69 +375,109 @@ class ScoutNodes:
     def fetch_postings(self, state):
         plan: SearchPlan = state["plan"]
         attempt = int(state.get("search_attempts", 0))
+        provider = self.settings.jobs_provider
+        fallback_used = bool(state.get("fallback_used", False))
         raw_by_id: dict[str, dict] = {}
         warnings: list[str] = []
+        assumptions: list[str] = []
+        titles = plan.title_variants[:3] or [plan.location]
+        per_title = max(20, math.ceil(plan.target_postings / len(titles)))
 
-        if self.settings.llm_enabled:
-            try:
-                tool = make_search_tool(self.settings, attempt=attempt)
-                model = get_chat_model(self.settings).bind_tools([tool])
-                message = model.invoke(
-                    [
-                        SystemMessage(content=TOOL_SYSTEM),
-                        HumanMessage(content=tool_human(plan)),
-                    ]
-                )
-                tool_calls = getattr(message, "tool_calls", []) or []
-                for call in tool_calls[:4]:
-                    arguments = dict(call.get("args") or {})
-                    arguments.setdefault("location", plan.location)
-                    arguments.setdefault("country", plan.country)
-                    arguments.setdefault("days_old", plan.days_old)
-                    arguments.setdefault("max_results", plan.target_postings)
-                    output = tool.invoke(arguments)
-                    warnings.extend(output.get("warnings", []))
-                    for index, item in enumerate(output.get("postings", [])):
+        # Try the configured live provider first. Once the live source has
+        # failed in an earlier attempt, stop spending calls on it.
+        if provider != "fixture" and not fallback_used:
+            if self.settings.llm_enabled:
+                try:
+                    tool = make_search_tool(self.settings, attempt=attempt)
+                    model = get_chat_model(self.settings).bind_tools([tool])
+                    message = model.invoke(
+                        [
+                            SystemMessage(content=TOOL_SYSTEM),
+                            HumanMessage(content=tool_human(plan)),
+                        ]
+                    )
+                    tool_calls = getattr(message, "tool_calls", []) or []
+                    for call in tool_calls[:4]:
+                        arguments = dict(call.get("args") or {})
+                        arguments.setdefault("location", plan.location)
+                        arguments.setdefault("country", plan.country)
+                        arguments.setdefault("days_old", plan.days_old)
+                        arguments.setdefault("max_results", plan.target_postings)
+                        output = tool.invoke(arguments)
+                        warnings.extend(output.get("warnings", []))
+                        for index, item in enumerate(output.get("postings", [])):
+                            key = str(
+                                item.get("id")
+                                or item.get("url")
+                                or f"{len(raw_by_id)}-{index}"
+                            )
+                            raw_by_id[key] = item
+                    if not tool_calls:
+                        warnings.append(
+                            "The model made no tool calls, so the agent used the search plan directly."
+                        )
+                except Exception as exc:  # noqa: BLE001
+                    warnings.append(
+                        f"Model-driven tool calling failed ({exc}); used the search plan directly."
+                    )
+
+            if not raw_by_id:
+                for title in titles:
+                    single = plan.model_copy(
+                        update={"title_variants": [title], "target_postings": per_title}
+                    )
+                    try:
+                        records, warns = fetch_postings_raw(
+                            self.settings, single, attempt
+                        )
+                    except Exception as exc:  # noqa: BLE001
+                        warnings.append(f"Fetching '{title}' failed: {exc}")
+                        continue
+                    warnings.extend(warns)
+                    for index, item in enumerate(records):
                         key = str(
-                            item.get("id")
-                            or item.get("url")
-                            or f"{len(raw_by_id)}-{index}"
+                            item.get("id") or item.get("url") or f"{title}-{index}"
                         )
                         raw_by_id[key] = item
-                if not tool_calls:
-                    warnings.append(
-                        "The model made no tool calls, so the agent used the search plan directly."
-                    )
-            except Exception as exc:  # noqa: BLE001
-                warnings.append(
-                    f"Model-driven tool calling failed ({exc}); used the search plan directly."
-                )
 
+        # Automatic fallback: no live postings means the run continues on the
+        # bundled synthetic dataset, clearly labelled instead of crashing.
+        used_fixture = provider == "fixture"
         if not raw_by_id:
-            titles = plan.title_variants[:3] or [plan.location]
-            per_title = max(20, math.ceil(plan.target_postings / len(titles)))
+            if provider != "fixture":
+                fallback_used = True
+                used_fixture = True
+                warnings.append(
+                    "Adzuna returned no usable postings; using bundled synthetic fixture data instead."
+                )
+                assumptions.append(
+                    "Live Adzuna data was unavailable, so this brief uses bundled synthetic "
+                    "fixture data; all figures are illustrative rather than live market evidence."
+                )
+            fixture_settings = self.settings.with_overrides(jobs_provider="fixture")
             for title in titles:
                 single = plan.model_copy(
                     update={"title_variants": [title], "target_postings": per_title}
                 )
                 try:
-                    records, warns = fetch_postings_raw(self.settings, single, attempt)
+                    records, warns = fetch_postings_raw(
+                        fixture_settings, single, attempt
+                    )
                 except Exception as exc:  # noqa: BLE001
-                    warnings.append(f"Fetching '{title}' failed: {exc}")
+                    warnings.append(f"Fixture fallback for '{title}' failed: {exc}")
                     continue
                 warnings.extend(warns)
                 for index, item in enumerate(records):
                     key = str(item.get("id") or item.get("url") or f"{title}-{index}")
                     raw_by_id[key] = item
 
+        active_provider = "fixture" if used_fixture or fallback_used else provider
         default_currency = default_currency_for(plan)
         postings: list[JobPosting] = []
         for index, raw in enumerate(raw_by_id.values()):
             try:
                 postings.append(
-                    normalize_raw(
-                        raw, self.settings.jobs_provider, default_currency, index
-                    )
+                    normalize_raw(raw, active_provider, default_currency, index)
                 )
             except Exception as exc:  # noqa: BLE001
                 warnings.append(f"Skipped one malformed posting: {exc}")
@@ -457,6 +497,7 @@ class ScoutNodes:
         return {
             "postings": postings,
             "raw_fetched": len(postings),
+            "fallback_used": fallback_used,
             "attempts": [
                 SearchAttempt(
                     attempt=attempt,
@@ -468,6 +509,7 @@ class ScoutNodes:
                 )
             ],
             "warnings": seen,
+            "assumptions": assumptions,
         }
 
     def assess_sufficiency(self, state):
@@ -721,6 +763,7 @@ class ScoutNodes:
             after_dedupe=len(state.get("postings", [])),
             analysed=total,
             broadened=bool(state.get("broadened")),
+            fallback_used=bool(state.get("fallback_used", False)),
             assumptions=list(dict.fromkeys(assumptions)),
             warnings=warnings,
             provider=self.settings.jobs_provider,

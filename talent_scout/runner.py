@@ -34,6 +34,7 @@ def initial_state(
         "errors": [],
         "search_attempts": 0,
         "broadened": False,
+        "fallback_used": False,
         "llm_used": False,
     }
 

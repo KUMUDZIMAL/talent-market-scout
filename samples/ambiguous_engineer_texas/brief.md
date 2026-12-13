@@ -1,6 +1,6 @@
 # Talent market brief: Software Engineer (backend) in Austin, Texas
 
-*Generated 2026-12-13 20:48 UTC Â· 30 relevant postings analysed*
+*Generated 2026-12-13 21:05 UTC Â· 30 relevant postings analysed*
 
 ## Summary
 

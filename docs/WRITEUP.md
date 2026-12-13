@@ -90,10 +90,11 @@ graph itself is unchanged.
 
 ## Failure modes
 
-- **Synthetic samples.** The two bundled runs use the fixture provider because no keys
-  were available here. They exercise the same graph and analysis code, but their pay
-  numbers are illustrative, not live market evidence. This is stated in the README and
-  in every sample's run notes.
+- **Synthetic samples and fallback.** The two bundled runs use the fixture provider
+  because no keys were available here. The UI has no provider switch: if the live Adzuna
+  fetch fails or returns nothing, the agent falls back to the same fixture data, marks
+  the brief and run notes as a fallback, and never labels synthetic figures as live
+  market evidence.
 - **Salary blindness.** Only structured salary fields are used. Postings that mention
   pay in prose are counted as non-disclosing, which can understate disclosure and skew
   the band. When nothing is disclosed, an Adzuna-predicted band is shown as a labelled

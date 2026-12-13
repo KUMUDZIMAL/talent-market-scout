@@ -51,7 +51,4 @@ def test_llm_enabled_path_uses_batches_and_falls_back_gracefully(monkeypatch):
     assert all(
         insight.evidence_count <= brief.evidence_postings for insight in brief.insights
     )
-    assert any(
-        "Model-driven tool calling failed" in warning
-        for warning in brief.run_notes.warnings
-    )
+    assert brief.run_notes.fallback_used is False

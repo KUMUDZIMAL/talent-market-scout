@@ -1,7 +1,7 @@
 {
   "role": "Software Engineer (backend)",
   "location": "Austin, Texas",
-  "generated_at": "2026-12-13 20:48 UTC",
+  "generated_at": "2026-12-13 21:05 UTC",
   "summary": "I found 30 relevant postings for Software Engineer (backend) in Austin, Texas, with a disclosed median of USD 145,000. Employers most often ask for Python, AWS, PostgreSQL. Competition looks active but workable based on posting volume and employer spread.",
   "insights": [
     {
@@ -88,6 +88,7 @@
     "postings_after_dedupe": 30,
     "postings_analysed": 30,
     "broadening_used": true,
+    "fallback_used": false,
     "assumptions": [
       "Only 6 relevant postings were found, so the search was broadened to 60 days near Austin, Texas.",
       "Jobs data came from the bundled synthetic fixture provider, not a live market. Re-run with JOBS_PROVIDER=adzuna for real evidence."
@@ -97,6 +98,6 @@
     ],
     "provider": "fixture",
     "llm_used": false,
-    "generated_at": "2026-12-13 20:48 UTC"
+    "generated_at": "2026-12-13 21:05 UTC"
   }
 }
