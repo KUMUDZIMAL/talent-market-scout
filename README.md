@@ -1,0 +1,283 @@
+# Talent Market Scout
+
+A human-in-the-loop LangGraph agent that turns a hiring request into an evidence-backed
+talent market brief: how many jobs are open, what they pay, which skills employers ask
+for, and how hard the role will be to hire.
+
+It is an explicit `StateGraph` — not a wrapper around an off-the-shelf labour-market
+product. A real jobs API (Adzuna) is exposed as a LangChain tool that the model calls,
+the agent pauses with `interrupt()` to ask 1–3 clarifying questions, resumes from a
+checkpointer, broadens the search when postings are thin, and writes the brief through
+Pydantic models rather than parsing free text.
+
+## Contents
+
+- [What it does](#what-it-does)
+- [Architecture](#architecture)
+- [State](#state)
+- [Human-in-the-loop](#human-in-the-loop)
+- [How numbers are produced](#how-numbers-are-produced)
+- [Setup](#setup)
+- [Run it](#run-it)
+- [Configuration](#configuration)
+- [Samples](#samples)
+- [Tests](#tests)
+- [Design decisions and trade-offs](#design-decisions-and-trade-offs)
+- [Known limitations](#known-limitations)
+- [Write-up](#write-up)
+
+## What it does
+
+Input:
+
+```text
+Role: Data Analyst
+Location: Bangalore
+Details: (optional)
+```
+
+Output: `brief.json` and `brief.md` containing a summary, confidence-tagged insights,
+recommendations (title, salary band, skills to lead the job description with), one
+hiring outlook (`Favourable` / `Competitive` / `Hard to fill`) and run notes with the
+questions asked, postings analysed, search attempts and assumptions.
+
+The graph implements the two routing decisions explicitly:
+
+1. **Is the request clear?** If not, pause and ask. `Engineer, Texas` pauses; `Data
+   Analyst, Bangalore` does not.
+2. **Are there enough postings?** If not, broaden (date window, title variants, then
+   geography) at most twice, then continue and say the evidence is thin.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    START([START]) --> P[load_preferences<br/>LangGraph Store]
+    P --> I[intake<br/>validate + ambiguity check]
+    I -->|ambiguous| C[clarify<br/>interrupt: 1-3 questions]
+    I -->|clear| PL[plan_search]
+    C -->|Command resume=answers| PL
+    PL -->|ENABLE_PLAN_APPROVAL=true| A[approve_plan<br/>interrupt: approve/edit]
+    PL -->|default| F[fetch_postings<br/>model chooses tool calls]
+    A --> F
+    F --> AS[assess_sufficiency]
+    AS -->|too few AND retries left| B[broaden_search]
+    B --> F
+    AS -->|enough OR retries used| MS[market_stats<br/>deterministic numbers]
+    MS -->|LLM on and postings exist| AB[analyze_batch xN<br/>LangGraph Send fan-out]
+    MS -->|LLM off or no postings| WB[write_brief]
+    AB --> WB
+    WB --> SP[save_preferences]
+    SP --> END([END])
+```
+
+The code is split so each part can be explained on its own:
+
+| File | Responsibility |
+| --- | --- |
+| `talent_scout/state.py` | Typed `ScoutState`, reducers for postings, insights and notes |
+| `talent_scout/nodes.py` | One method per graph node, including both interrupts |
+| `talent_scout/graph.py` | Nodes, conditional edges, `MemorySaver` checkpointer, Store |
+| `talent_scout/providers.py` | Adzuna client, fixture provider, `@tool` search tool |
+| `talent_scout/analysis.py` | Dedupe, salary normalisation, skills, percentiles, outlook |
+| `talent_scout/llm.py` | Model construction, structured output, retries, fallback model |
+| `talent_scout/schemas.py` | Pydantic models for state, tool output and the brief |
+| `talent_scout/runner.py` | Pause/resume loop, CLI, output files |
+| `app.py` | Optional Streamlit UI that handles the pauses |
+
+## State
+
+`ScoutState` is a `TypedDict` with the fields below. Reducers are used only where a
+node can run more than once:
+
+| Field | Type | Why it exists |
+| --- | --- | --- |
+| `request` | `HiringRequest` | Role, location, details, seniority, mode, currency |
+| `user_id` | `str` | Key for long-term preference memory |
+| `needs_clarification` | `bool` | Routing decision 1 |
+| `clarifying_questions` | `list[ClarifyingQuestion]` | Payload for the interrupt |
+| `clarifications` | `list[QuestionAnswer]` | Audit trail used in run notes |
+| `plan` | `SearchPlan` | Title variants, location, country, days old, target |
+| `search_attempts` | `int` | Counts broadenings (max 2) |
+| `postings` | `list[JobPosting]` (merged + deduped) | Evidence from every attempt |
+| `relevant_postings` | `list[JobPosting]` | Title-filtered evidence for the brief |
+| `raw_fetched` | `int` (sum) | Run-note count before cross-attempt dedupe |
+| `attempts` | `list[SearchAttempt]` (append) | Per-attempt audit trail |
+| `needs_broadening` | `bool` | Routing decision 2 |
+| `stats` | `MarketStats` | Deterministic demand, pay and skill numbers |
+| `insights` | `list[Insight]` (append) | Deterministic findings |
+| `llm_insights` | `list[Insight]` (append) | Per-batch LLM findings |
+| `brief` | `MarketBrief` | Final structured output |
+| `assumptions`, `warnings`, `errors` | `list[str]` (append) | Honest run notes |
+
+## Human-in-the-loop
+
+The clarification pause is a dedicated node:
+
+```python
+resume_value = interrupt({"type": "clarify", "questions": [...]})
+```
+
+The graph is compiled with `MemorySaver`. The runner invokes it with a fixed
+`thread_id`, sees `__interrupt__` in the returned state, asks the user, and resumes on
+the same thread:
+
+```python
+state = app.invoke(initial_state(...), config)
+while state.get("__interrupt__"):
+    payload = state["__interrupt__"][0].value
+    state = app.invoke(Command(resume=answer), config)
+```
+
+Because the checkpointer restores state at the interrupt, the graph resumes at the same
+point; earlier nodes are not re-run. `ENABLE_PLAN_APPROVAL=true` adds a second pause
+that lets the user approve or edit the plan before anything is fetched. The Streamlit
+UI handles both pauses.
+
+The Store remembers the reporting currency and last location per `user_id` across runs
+within the process (`load_preferences` / `save_preferences`). Point it at a database
+store for cross-process persistence.
+
+## How numbers are produced
+
+- Postings are normalised into `JobPosting`, deduplicated on normalised
+  title + employer + location, preferring records with salary and richer descriptions.
+- Salaries are annualised (hour × 2080, month × 12, day × 260), mixed currencies are
+  converted with static approximate rates, and predicted salaries are excluded from
+  disclosed-pay statistics. Median, P25 and P75 are computed over disclosed postings.
+- Skills are counted once per posting using a curated alias dictionary, so
+  `Postgres` / `PostgreSQL` and `K8s` / `Kubernetes` merge.
+- Demand, recency, employer concentration and senior-title share are computed directly
+  from the retrieved postings.
+- The LLM writes narrative around these numbers; it is not asked to compute them. If
+  the LLM returns malformed structured output, the node retries once, optionally tries
+  `LLM_FALLBACK_MODEL`, then falls back to deterministic text. The graph still
+  completes.
+
+## Setup
+
+Requires Python 3.11+.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+cp .env.example .env
+```
+
+Edit `.env`:
+
+- **Live jobs data:** create a free Adzuna key at <https://developer.adzuna.com/> and
+  set `ADZUNA_APP_ID`, `ADZUNA_APP_KEY`. Set `JOBS_PROVIDER=adzuna`.
+- **LLM:** set `OPENAI_API_KEY` and optionally `LLM_MODEL`. Any OpenAI-compatible
+  endpoint works via `LLM_BASE_URL` (Azure, OpenRouter, Groq, local vLLM, ...).
+- **No keys?** Leave `JOBS_PROVIDER=fixture` and `LLM_PROVIDER=none`; the agent runs
+  end-to-end with deterministic analysis over the bundled synthetic dataset.
+
+Never commit `.env`; only `.env.example` is tracked.
+
+## Run it
+
+```bash
+# No keys needed: fixture provider + deterministic analyser
+python -m talent_scout "Data Analyst" "Bangalore"
+
+# Ambiguous request: supply answers to the clarifying pause in order
+python -m talent_scout "Engineer" "Texas" --answers "Software Engineer (backend)|Austin, Texas"
+
+# Live Adzuna + LLM
+JOBS_PROVIDER=adzuna python -m talent_scout "Data Analyst" "Bangalore"
+
+# Pause for plan approval as well
+python -m talent_scout "Data Analyst" "Bangalore" --plan-approval
+
+# Optional web UI (handles both pauses)
+streamlit run app.py
+```
+
+Outputs are written to `runs/latest/` by default (`brief.json`, `brief.md`,
+`run_meta.json`). Use `--out` to change the directory. If no `--answers` are supplied
+and the agent pauses, the CLI prompts interactively.
+
+## Configuration
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `JOBS_PROVIDER` | `adzuna` if keys exist, else `fixture` | Jobs data source |
+| `ADZUNA_APP_ID` / `ADZUNA_APP_KEY` | — | Adzuna credentials |
+| `ADZUNA_COUNTRY` | `us` | Default country code |
+| `LLM_PROVIDER` | `openai` (auto-disabled without a key) | `openai` or `none` |
+| `LLM_MODEL` | `gpt-4o-mini` | Model name |
+| `LLM_FALLBACK_MODEL` | — | Optional fallback for malformed output |
+| `LLM_BASE_URL` | — | OpenAI-compatible endpoint |
+| `LLM_TEMPERATURE` | `0` | Sampling temperature |
+| `TARGET_POSTINGS` | `40` | Desired sample size |
+| `MIN_POSTINGS` | `8` | Below this, broaden the search |
+| `MAX_BROADEN_ATTEMPTS` | `2` | Retry cap |
+| `BATCH_SIZE` | `40` | Postings per LLM analysis batch |
+| `ENABLE_PLAN_APPROVAL` | `false` | Second human pause |
+| `REPORT_CURRENCY` | inferred from location | Reporting currency |
+
+## Samples
+
+Two complete runs live in `samples/`, each with `brief.json`, `brief.md`,
+`run_meta.json` and `questions_and_answers.md`:
+
+- `samples/clear_data_analyst_bangalore/` — clear request, no pause.
+- `samples/ambiguous_engineer_texas/` — `Engineer, Texas`, clarifying pause, resumed
+  with `Software Engineer (backend)` / `Austin, Texas`, one broadening pass.
+
+For transparency: these were generated with `JOBS_PROVIDER=fixture` and
+`LLM_PROVIDER=none` because no API keys were available in the build environment. The
+fixture records are synthetic and Adzuna-shaped (fictional employers), so the sample
+pay figures are illustrative, not live market evidence. Re-run the commands above with
+Adzuna and an LLM key to produce live, LLM-written briefs with the same code path.
+
+## Tests
+
+```bash
+pytest
+```
+
+The suite covers salary annualisation and currency conversion, percentile maths,
+dedupe/alias behaviour, ambiguity detection, search planning, outlook thresholds,
+fixture filtering and both end-to-end graph paths (clear and ambiguous + resume).
+Tests run offline in a few seconds.
+
+## Design decisions and trade-offs
+
+- **Deterministic numbers, LLM narrative.** Letting the model do arithmetic invites
+  hallucinated medians. The model is used where it is strong: phrasing questions,
+  choosing tool arguments, summarising qualitative signals and recommending a title
+  and skills. Every figure is computed from postings and carried into the brief.
+- **Rule-based ambiguity check with an LLM refinement.** The first routing decision
+  must be reliable and cheap. Deterministic checks catch single-word roles and
+  state-level locations; when an LLM is available it only rewrites the questions.
+- **Explicit graph over an agent executor.** Nodes, routing and state are inspectable
+  and testable; the retry loop and the pause are graph concerns, not prompt tricks.
+- **Grounded salary band.** Recommendations are clamped to the observed middle 50%;
+  predicted salaries are excluded from disclosed-pay statistics and the share of
+  postings that disclose pay is reported.
+- **Graceful degradation.** Missing keys, API failures, empty result sets and malformed
+  LLM output all lead to a completed brief with warnings rather than a crash.
+
+## Known limitations
+
+- The fixture dataset is deliberately synthetic; it exists for tests, offline demos and
+  review, not for market conclusions.
+- Salary parsing relies on the provider's structured salary fields. Pay hidden in free
+  text is not extracted, and static FX rates are approximate.
+- Adzuna coverage and rate limits vary by country; broadening is bounded to two extra
+  attempts by design.
+- Skill extraction uses a curated dictionary. It is precise but will miss niche tools
+  that are not in the dictionary.
+- The LLM's qualitative batch insights are not independently fact-checked beyond
+  confidence/evidence clamping; the numeric sections are.
+- `MemorySaver` and `InMemoryStore` are process-local. Swap in a persistent
+  checkpointer/store for production use.
+- The app is local (CLI + Streamlit); no hosted deployment is included.
+
+## Write-up
+
+A one-page write-up covering architecture, human-in-the-loop mechanics, failure modes
+and next steps is in [`docs/WRITEUP.md`](docs/WRITEUP.md).
