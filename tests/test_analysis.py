@@ -1,0 +1,150 @@
+from datetime import UTC, datetime
+
+from talent_scout.analysis import (
+    annualize_salary,
+    build_search_plan,
+    dedupe_postings,
+    extract_skills,
+    heuristic_questions,
+    hiring_outlook,
+    percentile,
+    salary_stats,
+    title_variants,
+)
+from talent_scout.schemas import HiringRequest, JobPosting, MarketStats
+
+
+def posting(**overrides):
+    data = {
+        "id": overrides.pop("id", "1"),
+        "title": "Data Analyst",
+        "company": "Example Ltd",
+        "location": "Bengaluru",
+        "description": "SQL Python Tableau",
+        "created": datetime(2026, 12, 1, tzinfo=UTC),
+    }
+    data.update(overrides)
+    return JobPosting(**data)
+
+
+def test_annualise_salary_periods():
+    assert annualize_salary(50, "hour") == 50 * 2080
+    assert annualize_salary(5000, "month") == 60000
+    assert annualize_salary(100000, "year") == 100000
+    assert annualize_salary(100, "unknown") is None
+
+
+def test_percentile_interpolates():
+    assert percentile([1, 2, 3, 4], 0.5) == 2.5
+    assert percentile([10], 0.75) == 10
+
+
+def test_salary_stats_annualises_skips_missing_and_predicted():
+    postings = [
+        posting(
+            salary_min=100000,
+            salary_max=120000,
+            salary_currency="USD",
+            salary_period="year",
+        ),
+        posting(
+            id="2",
+            salary_min=50,
+            salary_max=60,
+            salary_currency="USD",
+            salary_period="hour",
+        ),
+        posting(id="3"),
+        posting(
+            id="4",
+            salary_min=90000,
+            salary_max=110000,
+            salary_currency="USD",
+            salary_period="year",
+            salary_is_predicted=True,
+        ),
+    ]
+    stats = salary_stats(postings, "USD")
+    assert stats.disclosed_count == 2
+    assert stats.disclosed_share == 0.5
+    assert stats.median == (110000 + 114400) / 2
+
+
+def test_currency_conversion_uses_static_rates():
+    postings = [
+        posting(
+            salary_min=1000000,
+            salary_max=1000000,
+            salary_currency="INR",
+            salary_period="year",
+        )
+    ]
+    stats = salary_stats(postings, "USD")
+    assert stats.disclosed_count == 1
+    assert stats.median == 1000000 * 0.0118
+    assert stats.converted_currencies == ["INR"]
+
+
+def test_dedupe_prefers_richer_record_and_ignores_location_suffixes():
+    thin = posting(id="a", salary_min=None, salary_max=None)
+    rich = posting(
+        id="b",
+        location="Bengaluru, Karnataka",
+        salary_min=900000,
+        salary_max=1200000,
+        salary_currency="INR",
+        salary_period="year",
+    )
+    result = dedupe_postings([thin, rich])
+    assert len(result) == 1
+    assert result[0].id == "b"
+
+
+def test_skill_aliases_count_once_per_posting():
+    postings = [
+        posting(
+            description="Postgres and PostgreSQL and K8s and PowerBI and SQL SQL SQL"
+        ),
+        posting(id="2", description="PostgreSQL only"),
+    ]
+    stats = extract_skills(postings)
+    counts = {item.skill: item.postings for item in stats.top_skills}
+    assert counts["PostgreSQL"] == 2
+    assert counts["Kubernetes"] == 1
+    assert counts["Power BI"] == 1
+    assert counts["SQL"] == 1
+    assert stats.postings_with_skills == 2
+
+
+def test_ambiguity_heuristics():
+    clear = heuristic_questions(
+        HiringRequest(role="Data Analyst", location="Bangalore")
+    )
+    vague = heuristic_questions(HiringRequest(role="Engineer", location="Texas"))
+    assert clear == []
+    fields = {question.field for question in vague}
+    assert fields == {"role", "location"}
+
+
+def test_title_variants_and_plan():
+    variants = title_variants("Data Analyst")
+    assert "data analyst" in variants and "business analyst" in variants
+    plan = build_search_plan(HiringRequest(role="Data Analyst", location="Bangalore"))
+    assert plan.country == "in"
+    assert plan.days_old == 30
+
+
+def test_outlook_thresholds():
+    thin = MarketStats(postings_analysed=3)
+    assert hiring_outlook(thin)[0] == "Hard to fill"
+
+    competitive = MarketStats(
+        postings_analysed=30,
+        demand={
+            "postings": 30,
+            "unique_employers": 12,
+            "top3_employer_share": 0.2,
+            "senior_share": 0.1,
+        },
+    )
+    assert hiring_outlook(competitive)[0] == "Competitive"
