@@ -1,0 +1,39 @@
+{
+  "role": "Data Analyst",
+  "location": "Bangalore",
+  "generated_at": "2026-12-13 18:10 UTC",
+  "provider": "fixture",
+  "llm_used": false,
+  "engineering_notes": {
+    "questions_asked": [],
+    "answers": [],
+    "searches": [
+      {
+        "attempt": 0,
+        "location": "Bangalore",
+        "days_old": 30,
+        "titles": [
+          "data analyst",
+          "business analyst",
+          "analytics analyst",
+          "bi analyst"
+        ],
+        "fetched": 26,
+        "relevant": 24
+      }
+    ],
+    "postings_fetched": 26,
+    "postings_after_dedupe": 26,
+    "postings_analysed": 24,
+    "broadening_used": false,
+    "assumptions": [
+      "Jobs data came from the bundled synthetic fixture provider, not a live market. Re-run with JOBS_PROVIDER=adzuna for real evidence."
+    ],
+    "warnings": [
+      "Jobs provider is 'fixture': records are synthetic, Adzuna-shaped data, not live market evidence."
+    ],
+    "provider": "fixture",
+    "llm_used": false,
+    "generated_at": "2026-12-13 18:10 UTC"
+  }
+}

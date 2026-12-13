@@ -1,0 +1,58 @@
+{
+  "role": "Software Engineer (backend)",
+  "location": "Austin, Texas",
+  "generated_at": "2026-12-13 18:10 UTC",
+  "provider": "fixture",
+  "llm_used": false,
+  "engineering_notes": {
+    "questions_asked": [
+      "Which kind of Engineer role do you mean, and at what level?",
+      "Which city or metro area in Texas should I focus on?"
+    ],
+    "answers": [
+      "Software Engineer (backend)",
+      "Austin, Texas"
+    ],
+    "searches": [
+      {
+        "attempt": 0,
+        "location": "Austin, Texas",
+        "days_old": 30,
+        "titles": [
+          "backend engineer",
+          "software engineer",
+          "backend developer"
+        ],
+        "fetched": 6,
+        "relevant": 6
+      },
+      {
+        "attempt": 1,
+        "location": "Austin, Texas",
+        "days_old": 60,
+        "titles": [
+          "backend engineer",
+          "software engineer",
+          "backend developer",
+          "remote backend engineer"
+        ],
+        "fetched": 30,
+        "relevant": 30
+      }
+    ],
+    "postings_fetched": 36,
+    "postings_after_dedupe": 30,
+    "postings_analysed": 30,
+    "broadening_used": true,
+    "assumptions": [
+      "Only 6 relevant postings were found, so the search was broadened to 60 days near Austin, Texas.",
+      "Jobs data came from the bundled synthetic fixture provider, not a live market. Re-run with JOBS_PROVIDER=adzuna for real evidence."
+    ],
+    "warnings": [
+      "Jobs provider is 'fixture': records are synthetic, Adzuna-shaped data, not live market evidence."
+    ],
+    "provider": "fixture",
+    "llm_used": false,
+    "generated_at": "2026-12-13 18:10 UTC"
+  }
+}

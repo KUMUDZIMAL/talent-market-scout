@@ -1,0 +1,82 @@
+{
+  "role": "Data Analyst",
+  "location": "Bangalore",
+  "generated_at": "2026-12-13 18:10 UTC",
+  "summary": "I found 24 relevant postings for Data Analyst in Bangalore, with a disclosed median of INR 1,175,000. Employers most often ask for SQL, Excel, Python. Competition looks active but workable based on posting volume and employer spread.",
+  "insights": [
+    {
+      "dimension": "Demand",
+      "text": "24 relevant postings across 20 employers; 100% of dated postings are from the last 30 days. Largest single employer: Bluewave Logistics.",
+      "confidence": "High",
+      "evidence_count": 24
+    },
+    {
+      "dimension": "Compensation",
+      "text": "Disclosed pay has a median of INR 1,175,000 per year (middle 50%: INR 1,000,000 to INR 1,325,000). 92% of postings disclose pay.",
+      "confidence": "High",
+      "evidence_count": 22
+    },
+    {
+      "dimension": "Skills",
+      "text": "Most requested skills by posting count: SQL (24), Excel (14), Python (11), Power BI (8), Tableau (7).",
+      "confidence": "High",
+      "evidence_count": 24
+    },
+    {
+      "dimension": "Competition",
+      "text": "The top three employers account for 25% of postings; 8% of titles are senior/lead level.",
+      "confidence": "High",
+      "evidence_count": 24
+    }
+  ],
+  "recommendations": {
+    "job_title": "Data Analyst",
+    "salary_band_low": 1000000.0,
+    "salary_band_high": 1300000.0,
+    "currency": "INR",
+    "period": "year",
+    "top_skills": [
+      "SQL",
+      "Excel",
+      "Python",
+      "Power BI",
+      "Tableau"
+    ],
+    "note": "Band is the observed middle 50% of 22 disclosed salaries."
+  },
+  "hiring_outlook": "Competitive",
+  "outlook_reason": "24 postings from 20 employers means plenty of choice for candidates; pay and ad quality will decide outcomes.",
+  "evidence_postings": 24,
+  "run_notes": {
+    "questions_asked": [],
+    "answers": [],
+    "searches": [
+      {
+        "attempt": 0,
+        "location": "Bangalore",
+        "days_old": 30,
+        "titles": [
+          "data analyst",
+          "business analyst",
+          "analytics analyst",
+          "bi analyst"
+        ],
+        "fetched": 26,
+        "relevant": 24
+      }
+    ],
+    "postings_fetched": 26,
+    "postings_after_dedupe": 26,
+    "postings_analysed": 24,
+    "broadening_used": false,
+    "assumptions": [
+      "Jobs data came from the bundled synthetic fixture provider, not a live market. Re-run with JOBS_PROVIDER=adzuna for real evidence."
+    ],
+    "warnings": [
+      "Jobs provider is 'fixture': records are synthetic, Adzuna-shaped data, not live market evidence."
+    ],
+    "provider": "fixture",
+    "llm_used": false,
+    "generated_at": "2026-12-13 18:10 UTC"
+  }
+}

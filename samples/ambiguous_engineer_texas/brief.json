@@ -1,0 +1,101 @@
+{
+  "role": "Software Engineer (backend)",
+  "location": "Austin, Texas",
+  "generated_at": "2026-12-13 18:10 UTC",
+  "summary": "I found 30 relevant postings for Software Engineer (backend) in Austin, Texas, with a disclosed median of USD 145,000. Employers most often ask for Python, AWS, PostgreSQL. Competition looks active but workable based on posting volume and employer spread.",
+  "insights": [
+    {
+      "dimension": "Demand",
+      "text": "30 relevant postings across 30 employers; 87% of dated postings are from the last 30 days. Largest single employer: Bluepeak Cloud.",
+      "confidence": "High",
+      "evidence_count": 30
+    },
+    {
+      "dimension": "Compensation",
+      "text": "Disclosed pay has a median of USD 145,000 per year (middle 50%: USD 134,375 to USD 156,250). 93% of postings disclose pay.",
+      "confidence": "High",
+      "evidence_count": 28
+    },
+    {
+      "dimension": "Skills",
+      "text": "Most requested skills by posting count: Python (15), AWS (14), PostgreSQL (10), Docker (7), Java (7).",
+      "confidence": "High",
+      "evidence_count": 30
+    },
+    {
+      "dimension": "Competition",
+      "text": "The top three employers account for 10% of postings; 13% of titles are senior/lead level.",
+      "confidence": "High",
+      "evidence_count": 30
+    }
+  ],
+  "recommendations": {
+    "job_title": "Software Engineer (Backend)",
+    "salary_band_low": 135000.0,
+    "salary_band_high": 155000.0,
+    "currency": "USD",
+    "period": "year",
+    "top_skills": [
+      "Python",
+      "AWS",
+      "PostgreSQL",
+      "Docker",
+      "Java"
+    ],
+    "note": "Band is the observed middle 50% of 28 disclosed salaries."
+  },
+  "hiring_outlook": "Competitive",
+  "outlook_reason": "30 postings from 30 employers means plenty of choice for candidates; pay and ad quality will decide outcomes.",
+  "evidence_postings": 30,
+  "run_notes": {
+    "questions_asked": [
+      "Which kind of Engineer role do you mean, and at what level?",
+      "Which city or metro area in Texas should I focus on?"
+    ],
+    "answers": [
+      "Software Engineer (backend)",
+      "Austin, Texas"
+    ],
+    "searches": [
+      {
+        "attempt": 0,
+        "location": "Austin, Texas",
+        "days_old": 30,
+        "titles": [
+          "backend engineer",
+          "software engineer",
+          "backend developer"
+        ],
+        "fetched": 6,
+        "relevant": 6
+      },
+      {
+        "attempt": 1,
+        "location": "Austin, Texas",
+        "days_old": 60,
+        "titles": [
+          "backend engineer",
+          "software engineer",
+          "backend developer",
+          "remote backend engineer"
+        ],
+        "fetched": 30,
+        "relevant": 30
+      }
+    ],
+    "postings_fetched": 36,
+    "postings_after_dedupe": 30,
+    "postings_analysed": 30,
+    "broadening_used": true,
+    "assumptions": [
+      "Only 6 relevant postings were found, so the search was broadened to 60 days near Austin, Texas.",
+      "Jobs data came from the bundled synthetic fixture provider, not a live market. Re-run with JOBS_PROVIDER=adzuna for real evidence."
+    ],
+    "warnings": [
+      "Jobs provider is 'fixture': records are synthetic, Adzuna-shaped data, not live market evidence."
+    ],
+    "provider": "fixture",
+    "llm_used": false,
+    "generated_at": "2026-12-13 18:10 UTC"
+  }
+}
