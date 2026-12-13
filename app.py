@@ -2,13 +2,12 @@
 
 from __future__ import annotations
 
-import json
 import uuid
 
 import streamlit as st
 from langgraph.types import Command
 
-from talent_scout.analysis import render_markdown
+from talent_scout.analysis import parse_title_variants, render_markdown
 from talent_scout.config import load_settings
 from talent_scout.graph import build_graph
 from talent_scout.runner import initial_state
@@ -99,26 +98,57 @@ if interrupts:
             st.rerun()
 
     elif kind == "plan_approval":
-        st.info(
-            "The agent wants to run this search. Approve it or edit the plan below."
-        )
-        edited = st.text_area(
-            "Search plan (JSON)",
-            value=json.dumps(payload.get("plan", {}), indent=2),
-            height=260,
-        )
-        col1, col2 = st.columns(2)
-        if col1.button("Approve as proposed", type="primary"):
-            _resume({"approved": True})
-            st.rerun()
-        if col2.button("Use edited plan"):
-            try:
-                _resume({"plan": json.loads(edited)})
-                st.rerun()
-            except json.JSONDecodeError:
-                st.error(
-                    "That is not valid JSON. Fix it or approve the plan as proposed."
+        plan = payload.get("plan", {}) or {}
+        st.info("Review the proposed search. Edit any field, then approve it.")
+
+        if plan.get("rationale"):
+            st.caption(plan["rationale"])
+
+        thread_key = st.session_state.get("thread", "plan")
+        with st.form(key=f"plan-form-{thread_key}"):
+            titles_raw = st.text_area(
+                "Job titles (comma-separated, up to 5)",
+                value=", ".join(plan.get("title_variants", [])),
+                height=100,
+            )
+            location_value = st.text_input("Location", value=plan.get("location", ""))
+            col1, col2 = st.columns(2)
+            days_old = col1.number_input(
+                "Posted within (days)",
+                min_value=1,
+                max_value=90,
+                value=int(plan.get("days_old", 30)),
+            )
+            target_postings = col2.number_input(
+                "Target postings",
+                min_value=10,
+                max_value=100,
+                value=int(plan.get("target_postings", 40)),
+            )
+            submitted = st.form_submit_button(
+                "Approve and search", type="primary", use_container_width=True
+            )
+
+        if submitted:
+            titles = parse_title_variants(titles_raw)
+            location_value = location_value.strip()
+            if not titles:
+                st.error("Add at least one job title.")
+            elif not location_value:
+                st.error("Add a location.")
+            else:
+                _resume(
+                    {
+                        "plan": {
+                            "title_variants": titles,
+                            "location": location_value,
+                            "days_old": int(days_old),
+                            "target_postings": int(target_postings),
+                            "rationale": plan.get("rationale", ""),
+                        }
+                    }
                 )
+                st.rerun()
     st.stop()
 
 brief = state.get("brief")

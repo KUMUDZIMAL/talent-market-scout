@@ -7,6 +7,7 @@ from talent_scout.analysis import (
     extract_skills,
     heuristic_questions,
     hiring_outlook,
+    parse_title_variants,
     percentile,
     salary_stats,
     title_variants,
@@ -132,6 +133,16 @@ def test_title_variants_and_plan():
     plan = build_search_plan(HiringRequest(role="Data Analyst", location="Bangalore"))
     assert plan.country == "in"
     assert plan.days_old == 30
+
+
+def test_parse_title_variants_cleans_dedupes_and_limits():
+    raw = " Data Analyst, business analyst\nDATA ANALYST; BI analyst, "
+    assert parse_title_variants(raw) == [
+        "Data Analyst",
+        "business analyst",
+        "BI analyst",
+    ]
+    assert parse_title_variants("a,b,c,d,e,f") == ["a", "b", "c", "d", "e"]
 
 
 def test_outlook_thresholds():

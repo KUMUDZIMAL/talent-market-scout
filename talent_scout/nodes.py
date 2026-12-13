@@ -16,6 +16,7 @@ from .analysis import (
     chunked,
     confidence_for,
     dedupe_postings,
+    detect_country,
     deterministic_insights,
     deterministic_recommendation,
     deterministic_summary,
@@ -330,19 +331,31 @@ class ScoutNodes:
             if edited:
                 try:
                     draft = PlanDraft.model_validate(edited)
+                    location = draft.location.strip() or plan.location
                     updated = SearchPlan(
                         title_variants=[v for v in draft.title_variants if v.strip()][
                             :5
                         ]
                         or plan.title_variants,
-                        location=draft.location or plan.location,
-                        country=plan.country,
+                        location=location,
+                        country=detect_country(location, plan.country),
                         days_old=max(1, min(draft.days_old, 90)),
                         target_postings=max(10, min(draft.target_postings, 100)),
                         rationale=draft.rationale or plan.rationale,
                     )
-                    decision = "edited by the user"
-                    notes.append("The user edited the search plan before fetching.")
+                    changed = (
+                        [v.lower() for v in updated.title_variants]
+                        != [v.lower() for v in plan.title_variants]
+                        or updated.location.lower() != plan.location.lower()
+                        or updated.days_old != plan.days_old
+                        or updated.target_postings != plan.target_postings
+                        or updated.country != plan.country
+                    )
+                    if changed:
+                        decision = "edited by the user"
+                        notes.append("The user edited the search plan before fetching.")
+                    else:
+                        decision = "approved as proposed"
                 except Exception:  # noqa: BLE001
                     notes.append(
                         "The edited plan could not be parsed; the proposed plan was used."

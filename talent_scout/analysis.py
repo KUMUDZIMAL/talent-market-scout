@@ -375,6 +375,20 @@ def heuristic_questions(request: HiringRequest) -> list:
     return questions[:3]
 
 
+def parse_title_variants(raw: str, limit: int = 5) -> list[str]:
+    """Turn a comma/newline separated form field into clean, unique titles."""
+
+    seen: set[str] = set()
+    titles: list[str] = []
+    for chunk in re.split(r"[,\n;]+", raw or ""):
+        title = " ".join(chunk.split())
+        key = title.lower()
+        if title and key not in seen:
+            seen.add(key)
+            titles.append(title)
+    return titles[:limit]
+
+
 def title_variants(role: str, seniority: str | None = None) -> list[str]:
     role_l = (role or "").lower()
     variants: list[str] = []

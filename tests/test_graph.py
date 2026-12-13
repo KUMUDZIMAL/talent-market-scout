@@ -1,7 +1,10 @@
 from pathlib import Path
 
+from talent_scout import nodes as nodes_module
 from talent_scout.config import load_settings
+from talent_scout.nodes import ScoutNodes
 from talent_scout.runner import run_agent, write_outputs
+from talent_scout.schemas import SearchPlan
 
 
 def settings(**overrides):
@@ -65,3 +68,50 @@ def test_answers_can_be_a_positional_list():
         answers=["Software Engineer", "Dallas, Texas"],
     )
     assert state["brief"].location == "Dallas, Texas"
+
+
+def test_plan_edit_recomputes_country(monkeypatch):
+    plan = SearchPlan(
+        title_variants=["data analyst", "business analyst"],
+        location="Mumbai",
+        country="in",
+        days_old=30,
+        target_postings=40,
+        rationale="Initial plan.",
+    )
+    edited = {
+        "title_variants": ["business analyst", "bi analyst"],
+        "location": "London, UK",
+        "days_old": 45,
+        "target_postings": 60,
+        "rationale": "Narrowed to the UK market.",
+    }
+    monkeypatch.setattr(nodes_module, "interrupt", lambda payload: {"plan": edited})
+
+    result = ScoutNodes(settings()).approve_plan({"plan": plan})
+
+    assert result["plan"].country == "gb"
+    assert result["plan"].location == "London, UK"
+    assert result["plan"].days_old == 45
+    assert result["plan"].target_postings == 60
+    assert result["plan_decision"] == "edited by the user"
+    assert result["assumptions"]
+
+
+def test_plan_approval_without_changes_is_not_marked_as_edited(monkeypatch):
+    plan = SearchPlan(
+        title_variants=["data analyst"],
+        location="Mumbai",
+        country="in",
+        days_old=30,
+        target_postings=40,
+        rationale="Initial plan.",
+    )
+    monkeypatch.setattr(
+        nodes_module, "interrupt", lambda payload: {"plan": plan.model_dump()}
+    )
+
+    result = ScoutNodes(settings()).approve_plan({"plan": plan})
+
+    assert result["plan_decision"] == "approved as proposed"
+    assert result["assumptions"] == []
