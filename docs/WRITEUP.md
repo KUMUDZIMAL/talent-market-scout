@@ -6,9 +6,54 @@ The agent is an explicit LangGraph `StateGraph` with twelve nodes and explicit c
 decisions the task cares about — clarify or skip, fetch again or continue — are easier
 to reason about, test and explain as edges than as prompt instructions.
 
-The flow is: `load_preferences → intake → (clarify) → plan_search → (approve_plan) →
-fetch_postings → assess_sufficiency → (broaden_search → fetch_postings)* →
-market_stats → (analyze_batch × N via Send) → write_brief → save_preferences`.
+```mermaid
+flowchart TD
+    S([START]) --> LP[load_preferences<br/>Store]
+    LP --> I[intake]
+    I -->|ambiguous| C[clarify<br/>interrupt: 1-3 questions]
+    I -->|clear| P[plan_search]
+    C -->|Command resume=answers| P
+    P -->|approval enabled| A[approve_plan<br/>interrupt: approve/edit]
+    P -->|default| F[fetch_postings<br/>model tool calls]
+    A --> F
+    F --> AS[assess_sufficiency]
+    AS -->|too few and retries left| B[broaden_search]
+    B --> F
+    AS -->|enough or retries used| M[market_stats]
+    M -->|LLM on| AB[analyze_batch xN<br/>Send fan-out]
+    M -->|LLM off| W[write_brief]
+    AB --> W
+    W --> SP[save_preferences]
+    SP --> E([END])
+```
+
+ASCII fallback for Google Docs/PDF:
+
+```text
+START
+  → load_preferences
+  → intake
+      ├─ ambiguous → clarify (interrupt) ─┐
+      └─ clear ────────────────────────────┤
+                                          ▼
+                                    plan_search
+                                          │
+                              (optional approve_plan pause)
+                                          ▼
+                                   fetch_postings
+                                          ▼
+                                 assess_sufficiency
+                     ┌────────────────────┴────────────────────┐
+          too few & retries left                  enough / retries used
+                     ▼                                         ▼
+              broaden_search                             market_stats
+                     │                              ┌────────┴────────┐
+                     └──→ fetch_postings            ▼                 ▼
+                                             write_brief ← analyze_batch ×N
+                                                   │          (Send fan-out)
+                                                   ▼
+                                            save_preferences → END
+```
 
 `ScoutState` is a typed `TypedDict`. Inputs and outputs (`HiringRequest`, `SearchPlan`,
 `JobPosting`, `MarketStats`, `MarketBrief`) are Pydantic models. Reducers are used only
@@ -70,6 +115,7 @@ and user preferences survive restarts; salary extraction from free text with an
 LLM-assisted parser plus a proper FX source; embedding-based relevance and dedupe;
 per-insight links back to the exact posting IDs; a second, deliberately different jobs
 provider for cross-checking; and an evaluation set of hiring requests with expected
-bands to regression-test prompt and threshold changes. I would also deploy the Streamlit
-UI and record the walkthrough against a live Adzuna run.
+bands to regression-test prompt and threshold changes. The Streamlit UI is already
+deployed on Fly.io in fixture mode; the remaining step is recording the walkthrough
+against a live Adzuna run.
 
