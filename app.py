@@ -43,12 +43,21 @@ def _resume(value) -> None:
         )
 
 
+_initial_settings = load_settings()
+_default_provider_index = (
+    1
+    if _initial_settings.jobs_provider == "adzuna" and _initial_settings.adzuna_enabled
+    else 0
+)
+
 with st.sidebar:
     st.header("Hiring request")
     role = st.text_input("Role", "Data Analyst")
     location = st.text_input("Location", "Bangalore")
     details = st.text_input("Details (optional)", "")
-    provider = st.selectbox("Jobs provider", ["fixture", "adzuna"], index=0)
+    provider = st.selectbox(
+        "Jobs provider", ["fixture", "adzuna"], index=_default_provider_index
+    )
     plan_approval = st.checkbox("Pause to approve the search plan", value=False)
     st.caption(
         "fixture = bundled synthetic data, no key needed. adzuna = live data; set "
