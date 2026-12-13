@@ -54,6 +54,14 @@ with st.sidebar:
         "fixture = bundled synthetic data, no key needed. adzuna = live data; set "
         "ADZUNA_APP_ID and ADZUNA_APP_KEY in .env."
     )
+    if (
+        provider == "adzuna"
+        and not load_settings(jobs_provider="adzuna").adzuna_enabled
+    ):
+        st.warning(
+            "Adzuna credentials not configured. Add ADZUNA_APP_ID and ADZUNA_APP_KEY "
+            "in .env or Fly secrets, or use fixture mode."
+        )
     started = st.button("Run agent", type="primary", use_container_width=True)
     if st.button("Reset", use_container_width=True):
         for key in ("app", "state", "thread", "config", "settings"):
