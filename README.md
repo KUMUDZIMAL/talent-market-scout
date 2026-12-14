@@ -86,6 +86,10 @@ flowchart TD
     SP --> END([END])
 ```
 
+The same graph exported directly from the compiled `StateGraph` is in
+[docs/architecture.png](docs/architecture.png); regenerate it with
+`python scripts/export_graph.py`.
+
 The code is split so each part can be explained on its own:
 
 | File | Responsibility |

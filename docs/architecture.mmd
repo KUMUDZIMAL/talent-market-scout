@@ -1,0 +1,40 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	load_preferences(load_preferences)
+	intake(intake)
+	clarify(clarify)
+	plan_search(plan_search)
+	approve_plan(approve_plan)
+	fetch_postings(fetch_postings)
+	assess_sufficiency(assess_sufficiency)
+	broaden_search(broaden_search)
+	market_stats(market_stats)
+	analyze_batch(analyze_batch)
+	write_brief(write_brief)
+	save_preferences(save_preferences)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> load_preferences;
+	analyze_batch --> write_brief;
+	approve_plan --> fetch_postings;
+	assess_sufficiency -.-> broaden_search;
+	assess_sufficiency -.-> market_stats;
+	broaden_search --> fetch_postings;
+	clarify --> plan_search;
+	fetch_postings --> assess_sufficiency;
+	intake -.-> clarify;
+	intake -.-> plan_search;
+	load_preferences --> intake;
+	market_stats -.-> analyze_batch;
+	market_stats -.-> write_brief;
+	plan_search -.-> approve_plan;
+	plan_search -.-> fetch_postings;
+	write_brief --> save_preferences;
+	save_preferences --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
